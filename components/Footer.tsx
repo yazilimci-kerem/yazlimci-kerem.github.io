@@ -48,9 +48,9 @@ export default function Footer() {
           <div>
             <div style={{ fontFamily: "sans-serif", fontSize: "0.7rem", letterSpacing: "0.15em", textTransform: "uppercase" as const, color: "#6B7F5E", fontWeight: 700, marginBottom: "1.25rem" }}>Projeler</div>
             {[
-              { href: "/projeler/drmvolkan", l: "Dr. Volkan Demir" },
-              { href: "/projeler/saglikli-instagram", l: "Sağlıklı Dünya IG" },
-              { href: "/projeler/saglikli-web", l: "Sağlıklı Dünya Web" },
+              { href: "/projeler/drmvolkan", l: "Uzm. Dr. Mustafa Volkan Demir" },
+              { href: "/projeler/saglikli-instagram", l: "Kerem'in Sağlıklı Dünyası Instagram Hesabı" },
+              { href: "/projeler/saglikli-web", l: "Kerem'in Sağlıklı Dünyası Web Sitesi" },
             ].map((item) => (
               <div key={item.href} style={{ marginBottom: "0.6rem" }}>
                 <Link href={item.href} style={{ color: "rgba(255,255,255,0.45)", textDecoration: "none", fontFamily: "sans-serif", fontSize: "0.85rem" }}>{item.l}</Link>

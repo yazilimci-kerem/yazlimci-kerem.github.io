@@ -203,9 +203,9 @@ export default function AdminPage() {
             </div>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(260px,1fr))", gap:"1.25rem" }}>
               {[
-                { title:"Dr. Volkan Demir", url:"drmvolkandemir.com", status:"Aktif", tech:"Next.js", icon:"🏥", views:"1.2K/ay" },
-                { title:"Sağlıklı Dünya Instagram", url:"@kereminsagliklidunyasi", status:"Aktif", tech:"Instagram", icon:"📱", views:"5K+ takipçi" },
-                { title:"Sağlıklı Dünya Web", url:"kereminsagliklidunyasi.vercel.app", status:"Aktif", tech:"Vercel", icon:"🌿", views:"800/ay" },
+                { title:"Uzm. Dr. Mustafa Volkan Demir", url:"drmvolkandemir.com", status:"Aktif", tech:"Next.js", icon:"🏥", views:"1.2K/ay" },
+                { title:"Kerem'in Sağlıklı Dünyası Instagram Hesabı", url:"@kereminsagliklidunyasi", status:"Aktif", tech:"Instagram", icon:"📱", views:"5K+ takipçi" },
+                { title:"Kerem'in Sağlıklı Dünyası Web Sitesi", url:"kereminsagliklidunyasi.vercel.app", status:"Aktif", tech:"Vercel", icon:"🌿", views:"800/ay" },
               ].map(p => (
                 <div key={p.title} style={{ background:"white", borderRadius:16, padding:"1.5rem", boxShadow:"0 2px 20px rgba(0,0,0,0.04)" }}>
                   <div style={{ display:"flex", justifyContent:"space-between", marginBottom:"0.75rem" }}>

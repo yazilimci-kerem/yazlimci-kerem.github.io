@@ -11,7 +11,7 @@ const T = {
   tr: {
     back: "Tüm Projeler",
     tags: ["Instagram", "İçerik", "Sağlık", "Sosyal Medya"],
-    title: "Kerem'in Sağlıklı Dünyası",
+    title: "Kerem'in Sağlıklı Dünyası Instagram Hesabı",
     desc: "Instagram'da kurduğum sağlık ve wellness içerik platformu. Gençlere yönelik sağlıklı yaşam ipuçları, beslenme önerileri ve motivasyon içerikleri.",
     solo: "Solo Proje",
     visit: "Instagram'da Takip Et",
@@ -26,7 +26,7 @@ const T = {
   en: {
     back: "All Projects",
     tags: ["Instagram", "Content", "Health", "Social Media"],
-    title: "Kerem's Healthy World",
+    title: "Kerem's Healthy World Instagram",
     desc: "A health and wellness content platform I built on Instagram. Tips for healthy living, nutrition advice and motivational content aimed at young people.",
     solo: "Solo Project",
     visit: "Follow on Instagram",

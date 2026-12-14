@@ -8,9 +8,9 @@ import { ExternalLink, Globe, Heart, Zap } from "lucide-react";
 const PROJECTS = [
   {
     id: "drmvolkan",
-    title: "Dr. Volkan Demir",
-    subtitle: "drmvolkandemir.com",
-    description: "Babam Dr. Volkan Demir için geliştirdiğim profesyonel sağlık web sitesi. Modern tasarım, hızlı yükleme süreleri ve kullanıcı dostu arayüzüyle hasta bilgilendirmesi için kapsamlı bir platform. Next.js ile sunucu taraflı render, SEO optimizasyonu ve mobil uyumluluk sağlandı.",
+    title: "Uzm. Dr. Mustafa Volkan Demir",
+    subtitle: "drmvolkandemir.com — Uzm. Dr. Mustafa Volkan Demir",
+    description: "Babam Uzm. Dr. Mustafa Volkan Demir için geliştirdiğim profesyonel sağlık web sitesi. Modern tasarım, hızlı yükleme süreleri ve kullanıcı dostu arayüzüyle hasta bilgilendirmesi için kapsamlı bir platform. Next.js ile sunucu taraflı render, SEO optimizasyonu ve mobil uyumluluk sağlandı.",
     url: "https://drmvolkandemir.com",
     tags: ["Next.js", "TypeScript", "Sağlık", "SEO"],
     icon: <Globe size={28} />,
@@ -20,7 +20,7 @@ const PROJECTS = [
   },
   {
     id: "saglikli-instagram",
-    title: "Kerem'in Sağlıklı Dünyası",
+    title: "Kerem'in Sağlıklı Dünyası Instagram Hesabı",
     subtitle: "instagram.com/kereminsagliklidunyasi",
     description: "Sağlıklı yaşam, beslenme ve spor üzerine içerikler ürettiğim Instagram hesabım. Genç yaşta sağlıklı yaşamı yaymak amacıyla kurdum; binlerce kişiye ulaşmayı başardım. Düzenli içerik üretimi, görsel tasarım ve topluluk yönetimi deneyimi kazandırdı.",
     url: "https://www.instagram.com/kereminsagliklidunyasi",
@@ -32,7 +32,7 @@ const PROJECTS = [
   },
   {
     id: "saglikli-web",
-    title: "Sağlıklı Dünya Web",
+    title: "Kerem'in Sağlıklı Dünyası Web Sitesi",
     subtitle: "kereminsagliklidunyasi.vercel.app",
     description: "Instagram içeriklerimi web'e taşıdığım, sağlıklı tarifler, egzersiz programları ve wellness ipuçları sunan tam kapsamlı web uygulaması. Next.js ve Vercel ile modern bir platform oluşturdum; içerikler dinamik olarak yönetiliyor.",
     url: "https://kereminsagliklidunyasi.vercel.app",

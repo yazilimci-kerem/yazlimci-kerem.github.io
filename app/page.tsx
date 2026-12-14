@@ -72,9 +72,9 @@ export default function HomePage() {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "1.5rem" }}>
             {[
-              { title: "Dr. Volkan Demir", desc: "Profesyonel sağlık web sitesi", url: "https://drmvolkandemir.com", tag: "Web" },
-              { title: "Sağlıklı Dünya Instagram", desc: "Binlerce takipçiye ulaşan sağlık içerikleri", url: "https://www.instagram.com/kereminsagliklidunyasi", tag: "İçerik" },
-              { title: "Sağlıklı Dünya Web", desc: "Sağlık & wellness web uygulaması", url: "https://kereminsagliklidunyasi.vercel.app", tag: "Vercel" },
+              { title: "Uzm. Dr. Mustafa Volkan Demir", desc: "Profesyonel sağlık web sitesi", url: "https://drmvolkandemir.com", tag: "Web" },
+              { title: "Kerem'in Sağlıklı Dünyası Instagram Hesabı", desc: "Binlerce takipçiye ulaşan sağlık içerikleri", url: "https://www.instagram.com/kereminsagliklidunyasi", tag: "İçerik" },
+              { title: "Kerem'in Sağlıklı Dünyası Web Sitesi", desc: "Sağlık & wellness web uygulaması", url: "https://kereminsagliklidunyasi.vercel.app", tag: "Vercel" },
             ].map((p) => (
               <a key={p.title} href={p.url} target="_blank" rel="noopener noreferrer"
                 style={{ background: "white", borderRadius: 16, padding: "1.5rem", textDecoration: "none", color: "inherit", display: "block", boxShadow: "0 2px 20px rgba(0,0,0,0.04)", transition: "transform 0.2s, box-shadow 0.2s" }}

@@ -11,7 +11,7 @@ const T = {
   tr: {
     back: "Tüm Projeler",
     tags: ["Next.js", "Vercel", "Sağlık", "Web App"],
-    title: "kereminsagliklidunyasi.vercel.app",
+    title: "Kerem'in Sağlıklı Dünyası Web Sitesi",
     desc: "Sağlıklı yaşam içeriklerini web ortamına taşıdığım platform. Instagram hesabının web uzantısı olarak geliştirilen bu site makaleler, tarifler ve sağlık rehberleri sunuyor.",
     solo: "Solo Proje",
     visit: "Siteyi Ziyaret Et",
@@ -22,11 +22,22 @@ const T = {
     about2: "Next.js ile geliştirilen bu site Vercel üzerinde host ediliyor. SEO dostu yapısı sayesinde arama motorlarında kolayca bulunabiliyor.",
     techTitle: "Teknik Detaylar",
     rows: [["Framework","Next.js"],["Hosting","Vercel"],["İçerik","Blog, Tarifler, Rehber"],["Durum","Canlı & Aktif"]],
+    subTitle: "Alt Proje: Sağlıklı Yaşam Asistanı",
+    subDesc: "Kerem'in Sağlıklı Dünyası Web Sitesi içinde çalışan yapay zeka destekli sağlık asistanı. Kullanıcılar beslenme, spor ve sağlıklı yaşam hakkında sorularını sorabilir; asistan kişiselleştirilmiş öneriler sunar.",
+    subBadge: "Yapay Zeka",
+    subFeatures: [
+      { icon: "🥗", t: "Beslenme Danışmanı", d: "Günlük kalori ve besin ihtiyacını hesaplar, sağlıklı tarifler önerir." },
+      { icon: "🏃", t: "Egzersiz Planlayıcı", d: "Yaşa ve hedefe göre haftalık egzersiz programı oluşturur." },
+      { icon: "💊", t: "Vitamin Takipçisi", d: "Eksik vitamin ve mineral ihtiyacını analiz eder." },
+      { icon: "🧠", t: "Zihinsel Sağlık", d: "Stres yönetimi ve uyku kalitesi için öneriler sunar." },
+    ],
+    subTech: "Next.js API + Claude AI",
+    subStatus: "Geliştiriliyor",
   },
   en: {
     back: "All Projects",
     tags: ["Next.js", "Vercel", "Health", "Web App"],
-    title: "kereminsagliklidunyasi.vercel.app",
+    title: "Kerem's Healthy World Website",
     desc: "The web platform where I brought my healthy living content online. This site, built as the web extension of my Instagram account, offers articles, recipes and health guides.",
     solo: "Solo Project",
     visit: "Visit Site",
@@ -37,6 +48,17 @@ const T = {
     about2: "Built with Next.js and hosted on Vercel. Its SEO-friendly structure makes it easy to find in search engines.",
     techTitle: "Technical Details",
     rows: [["Framework","Next.js"],["Hosting","Vercel"],["Content","Blog, Recipes, Guides"],["Status","Live & Active"]],
+    subTitle: "Sub-Project: Healthy Life Assistant",
+    subDesc: "An AI-powered health assistant running inside Kerem's Healthy World website. Users can ask questions about nutrition, exercise and healthy living; the assistant provides personalized recommendations.",
+    subBadge: "Artificial Intelligence",
+    subFeatures: [
+      { icon: "🥗", t: "Nutrition Advisor", d: "Calculates daily calorie and nutrient needs, suggests healthy recipes." },
+      { icon: "🏃", t: "Exercise Planner", d: "Creates weekly exercise programs based on age and goals." },
+      { icon: "💊", t: "Vitamin Tracker", d: "Analyzes missing vitamin and mineral needs." },
+      { icon: "🧠", t: "Mental Health", d: "Provides suggestions for stress management and sleep quality." },
+    ],
+    subTech: "Next.js API + Claude AI",
+    subStatus: "In Development",
   },
 };
 
@@ -99,6 +121,60 @@ export default function SaglikliWebPage() {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+
+          {/* SUB-PROJECT: Sağlıklı Yaşam Asistanı */}
+          <div style={{ marginTop: "5rem" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "2rem" }}>
+              <div style={{ width: 3, height: 40, background: "#6B7F5E", borderRadius: 2 }} />
+              <div>
+                <div style={{ fontFamily: "sans-serif", fontSize: "0.7rem", letterSpacing: "0.15em", textTransform: "uppercase" as const, color: "#6B7F5E", fontWeight: 700, marginBottom: "0.25rem" }}>Alt Proje</div>
+                <h2 style={{ fontSize: "1.6rem", fontWeight: 400 }}>{t.subTitle.replace("Alt Proje: ","").replace("Sub-Project: ","")}</h2>
+              </div>
+              <span style={{ marginLeft: "auto", background: "rgba(107,127,94,0.12)", color: "#4A5A40", fontFamily: "sans-serif", fontSize: "0.72rem", fontWeight: 700, padding: "0.3rem 0.8rem", borderRadius: 20 }}>
+                🤖 {t.subBadge}
+              </span>
+            </div>
+
+            <div style={{ background: "linear-gradient(135deg, #1a2416 0%, #0f1a0d 100%)", borderRadius: 20, padding: "2.5rem", color: "white", marginBottom: "2rem" }}>
+              <p style={{ fontFamily: "sans-serif", fontSize: "1rem", lineHeight: 1.8, color: "rgba(255,255,255,0.75)", maxWidth: 680, marginBottom: "2rem" }}>{t.subDesc}</p>
+
+              {/* Demo UI */}
+              <div style={{ background: "rgba(255,255,255,0.05)", borderRadius: 14, padding: "1.5rem", maxWidth: 560, border: "1px solid rgba(107,127,94,0.3)" }}>
+                <div style={{ fontFamily: "sans-serif", fontSize: "0.7rem", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "#6B7F5E", marginBottom: "1rem" }}>Sağlıklı Yaşam Asistanı</div>
+                {[
+                  { q: "Günde kaç kalori almalıyım?", a: "12 yaşında ortalama 1600–2000 kcal önerilir. Egzersiz yapıyorsan 200 kcal ekleyebilirsin! 🥗" },
+                  { q: "Hangi vitamin eksikliğim olabilir?", a: "D vitamini ve B12 gençlerde sık görülür. Güneş + süt ürünleri tüketimini artırmayı dene. ☀️" },
+                ].map(({ q, a }, i) => (
+                  <div key={i} style={{ marginBottom: "1rem" }}>
+                    <div style={{ background: "rgba(107,127,94,0.2)", borderRadius: "12px 12px 4px 12px", padding: "0.6rem 1rem", fontFamily: "sans-serif", fontSize: "0.82rem", color: "rgba(255,255,255,0.9)", marginBottom: "0.4rem", display: "inline-block", maxWidth: "80%" }}>{q}</div>
+                    <div style={{ background: "rgba(255,255,255,0.08)", borderRadius: "4px 12px 12px 12px", padding: "0.6rem 1rem", fontFamily: "sans-serif", fontSize: "0.82rem", color: "rgba(255,255,255,0.7)", lineHeight: 1.5 }}>{a}</div>
+                  </div>
+                ))}
+                <div style={{ display: "flex", gap: "0.5rem", marginTop: "1rem" }}>
+                  <div style={{ flex: 1, background: "rgba(255,255,255,0.06)", borderRadius: 8, padding: "0.6rem 1rem", fontFamily: "sans-serif", fontSize: "0.8rem", color: "rgba(255,255,255,0.3)" }}>Soru sor...</div>
+                  <div style={{ background: "#6B7F5E", borderRadius: 8, padding: "0.6rem 1rem", fontFamily: "sans-serif", fontSize: "0.8rem", color: "white" }}>↑</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Features grid */}
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: "1rem" }}>
+              {t.subFeatures.map((f) => (
+                <div key={f.t} style={{ background: "white", borderRadius: 14, padding: "1.5rem", boxShadow: "0 2px 20px rgba(0,0,0,0.04)", display: "flex", gap: "1rem", alignItems: "start" }}>
+                  <span style={{ fontSize: "1.75rem" }}>{f.icon}</span>
+                  <div>
+                    <div style={{ fontFamily: "sans-serif", fontWeight: 700, fontSize: "0.9rem", marginBottom: "0.4rem" }}>{f.t}</div>
+                    <p style={{ fontFamily: "sans-serif", fontSize: "0.8rem", color: "#7A7A7A", lineHeight: 1.6, margin: 0 }}>{f.d}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div style={{ display: "flex", gap: "1rem", marginTop: "1.5rem" }}>
+              <div style={{ background: "rgba(107,127,94,0.1)", color: "#4A5A40", fontFamily: "sans-serif", fontSize: "0.78rem", fontWeight: 600, padding: "0.4rem 1rem", borderRadius: 20 }}>{t.subTech}</div>
+              <div style={{ background: "rgba(234,179,8,0.1)", color: "#854d0e", fontFamily: "sans-serif", fontSize: "0.78rem", fontWeight: 600, padding: "0.4rem 1rem", borderRadius: 20 }}>⏳ {t.subStatus}</div>
             </div>
           </div>
         </div>
