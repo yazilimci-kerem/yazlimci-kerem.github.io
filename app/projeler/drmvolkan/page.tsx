@@ -72,7 +72,7 @@ export default function DrmVolkanPage() {
         <div style={{ maxWidth: 900, margin: "0 auto", padding: "4rem 2rem" }}>
           {/* Mockup Screenshot */}
           <div style={{ marginBottom: "4rem", borderRadius: 16, overflow: "hidden", boxShadow: "0 24px 80px rgba(0,0,0,0.15)" }}>
-            <Image src="/mockups/drmvolkan.png" alt={t.mockupAlt} width={1280} height={720} style={{ width: "100%", height: "auto", display: "block" }} unoptimized />
+            <Image src="/yazlimci-kerem.github.io/mockups/drmvolkan.png" alt={t.mockupAlt} width={1280} height={720} style={{ width: "100%", height: "auto", display: "block" }} unoptimized />
           </div>
 
           {/* Video */}

@@ -48,7 +48,7 @@ export default function HomePage() {
             <div style={{ position: "absolute" as const, inset: -16, background: "rgba(107,127,94,0.08)", borderRadius: 32, transform: "rotate(3deg)" }} />
             <div style={{ position: "absolute" as const, inset: -8, border: "2px solid rgba(107,127,94,0.2)", borderRadius: 28, transform: "rotate(-1deg)" }} />
             <div style={{ position: "relative" as const, width: "100%", height: "100%", borderRadius: 24, overflow: "hidden", boxShadow: "0 24px 80px rgba(0,0,0,0.12)" }}>
-              <Image src="/kerem.webp" alt="Kerem Demir" fill style={{ objectFit: "cover", objectPosition: "top center" }} unoptimized priority />
+              <Image src="/yazlimci-kerem.github.io/kerem.webp" alt="Kerem Demir" fill style={{ objectFit: "cover", objectPosition: "top center" }} unoptimized priority />
             </div>
             <div style={{ position: "absolute" as const, bottom: 24, left: -24, background: "white", borderRadius: 16, padding: "0.75rem 1rem", boxShadow: "0 8px 32px rgba(0,0,0,0.1)", display: "flex", alignItems: "center", gap: "0.5rem" }}>
               <Code2 size={18} style={{ color: "#6B7F5E" }} />

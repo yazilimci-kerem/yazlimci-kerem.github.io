@@ -81,7 +81,7 @@ export default function HakkimdaPage() {
           <div style={{ position: "relative" as const, height: 500 }}>
             <div style={{ position: "absolute" as const, inset: 0, background: "rgba(107,127,94,0.08)", borderRadius: 32, transform: "rotate(-2deg)" }} />
             <div style={{ position: "relative" as const, height: "100%", borderRadius: 24, overflow: "hidden", boxShadow: "0 24px 80px rgba(0,0,0,0.1)" }}>
-              <Image src="/kerem.webp" alt="Kerem Demir" fill style={{ objectFit: "cover", objectPosition: "top center" }} unoptimized priority />
+              <Image src="/yazlimci-kerem.github.io/kerem.webp" alt="Kerem Demir" fill style={{ objectFit: "cover", objectPosition: "top center" }} unoptimized priority />
             </div>
           </div>
           <div>

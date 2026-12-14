@@ -29,7 +29,7 @@ export default function GencYazilimciPage() {
             Çoğu arkadaşım oyun oynuyor, ben ise kod yazıyorum. Aynı yaşta olmak ama tamamen farklı bir dünyada yaşamak...
           </p>
           <p style={{ lineHeight: 1.9, color: "#555", marginBottom: "1.5rem", fontFamily: "sans-serif" }}>
-            7 yaşında ilk HTML sayfamı yazdığımda ne yaptığımı tam olarak anlamıyordum. &ldquo;Merhaba Dünya&rdquo; yazdırdım ve sayfada gördüm. O an bir şeylerin değiştiğini hissettim.
+            11 yaşında ilk HTML sayfamı yazdığımda ne yaptığımı tam olarak anlamıyordum. &ldquo;Merhaba Dünya&rdquo; yazdırdım ve sayfada gördüm. O an bir şeylerin değiştiğini hissettim.
           </p>
           <p style={{ lineHeight: 1.9, color: "#555", marginBottom: "1.5rem", fontFamily: "sans-serif" }}>
             Zorlu kısımlar mı? Tabii ki çok var. Sınıf arkadaşlarım oyun oynamak istediğinde ben bilgisayarın başında bir hatayı çözmeye çalışıyorum. &ldquo;Stack Overflow nedir?&rdquo; diye soranlar bile var aramda.

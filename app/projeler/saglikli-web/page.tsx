@@ -93,7 +93,7 @@ export default function SaglikliWebPage() {
 
         <div style={{ maxWidth: 900, margin: "0 auto", padding: "4rem 2rem" }}>
           <div style={{ marginBottom: "4rem", borderRadius: 16, overflow: "hidden", boxShadow: "0 24px 80px rgba(0,0,0,0.15)" }}>
-            <Image src="/mockups/saglikli-web.png" alt={t.mockupAlt} width={1280} height={720} style={{ width: "100%", height: "auto", display: "block" }} unoptimized />
+            <Image src="/yazlimci-kerem.github.io/mockups/saglikli-web.png" alt={t.mockupAlt} width={1280} height={720} style={{ width: "100%", height: "auto", display: "block" }} unoptimized />
           </div>
 
           <div style={{ marginBottom: "4rem" }}>
