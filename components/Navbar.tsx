@@ -4,20 +4,29 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { useLang } from "@/components/LangContext";
 
-const NAV_LINKS = [
-  { href: "/", label: "Ana Sayfa" },
-  { href: "/hakkimda", label: "Hakkımda" },
-  { href: "/projeler", label: "Projeler" },
-  { href: "/blog", label: "Blog" },
-  { href: "/iletisim", label: "İletişim" },
-];
+const NAV = {
+  tr: [
+    { href: "/", label: "Ana Sayfa" },
+    { href: "/hakkimda", label: "Hakkımda" },
+    { href: "/projeler", label: "Projeler" },
+    { href: "/blog", label: "Blog" },
+    { href: "/iletisim", label: "İletişim" },
+  ],
+  en: [
+    { href: "/", label: "Home" },
+    { href: "/hakkimda", label: "About" },
+    { href: "/projeler", label: "Projects" },
+    { href: "/blog", label: "Blog" },
+    { href: "/iletisim", label: "Contact" },
+  ],
+};
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { lang, toggle } = useLang();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -44,22 +53,12 @@ export default function Navbar() {
       }}
     >
       <Link href="/" style={{ display: "flex", alignItems: "center", gap: "0.6rem", textDecoration: "none" }}>
-        <Image
-          src="/logo.jpg"
-          alt="KD"
-          width={36}
-          height={36}
-          style={{ borderRadius: 8 }}
-          unoptimized
-        />
-        <span style={{ fontFamily: "sans-serif", fontSize: "0.85rem", fontWeight: 600, color: "#6B7F5E", letterSpacing: "0.05em" }}>
-          KD
-        </span>
+        <Image src="/logo.jpg" alt="KD" width={36} height={36} style={{ borderRadius: 8 }} unoptimized />
+        <span style={{ fontFamily: "sans-serif", fontSize: "0.85rem", fontWeight: 600, color: "#6B7F5E", letterSpacing: "0.05em" }}>KD</span>
       </Link>
 
-      {/* Desktop nav */}
       <div style={{ display: "flex", gap: "2rem", alignItems: "center" }}>
-        {NAV_LINKS.map((link) => (
+        {NAV[lang].map((link) => (
           <Link
             key={link.href}
             href={link.href}
@@ -78,6 +77,25 @@ export default function Navbar() {
             {link.label}
           </Link>
         ))}
+
+        {/* Language toggle */}
+        <button
+          onClick={toggle}
+          style={{
+            background: "rgba(107,127,94,0.1)",
+            border: "1.5px solid rgba(107,127,94,0.25)",
+            borderRadius: 20,
+            padding: "0.3rem 0.75rem",
+            fontFamily: "sans-serif",
+            fontSize: "0.75rem",
+            fontWeight: 700,
+            color: "#6B7F5E",
+            cursor: "pointer",
+            letterSpacing: "0.08em",
+          }}
+        >
+          {lang === "tr" ? "EN" : "TR"}
+        </button>
       </div>
     </nav>
   );

@@ -7,9 +7,12 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRight, Code2, ExternalLink } from "lucide-react";
 import GitHubStats from "@/components/GitHubStats";
+import { useLang } from "@/components/LangContext";
 
 export default function HomePage() {
   const [visible, setVisible] = useState(false);
+  const { lang } = useLang();
+  const isEN = lang === "en";
   useEffect(() => { setTimeout(() => setVisible(true), 100); }, []);
 
   return (
@@ -21,20 +24,20 @@ export default function HomePage() {
         <div style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(24px)", transition: "all 0.8s ease" }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "rgba(107,127,94,0.12)", color: "#6B7F5E", padding: "0.35rem 0.9rem", borderRadius: 20, fontFamily: "sans-serif", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase" as const, marginBottom: "1.5rem" }}>
             <span style={{ width: 6, height: 6, background: "#6B7F5E", borderRadius: "50%", display: "inline-block" }} />
-            Yazılımcı · 12 Yaşında · İstanbul
+{isEN ? 'Developer · Age 12 · Istanbul' : 'Yazılımcı · 12 Yaşında · İstanbul'}
           </div>
           <h1 style={{ fontSize: "clamp(2.8rem,5vw,4.5rem)", fontWeight: 400, lineHeight: 1.08, marginBottom: "1.5rem", color: "#1A1A1A" }}>
-            Merhaba, ben<br /><span style={{ color: "#6B7F5E" }}>Kerem Demir.</span>
+{isEN ? <>{"Hello, I'm"}<br /><span style={{ color: '#6B7F5E' }}>Kerem Demir.</span></> : <>Merhaba, ben<br /><span style={{ color: '#6B7F5E' }}>Kerem Demir.</span></>}
           </h1>
           <p style={{ fontFamily: "sans-serif", fontSize: "1.05rem", lineHeight: 1.75, color: "#6A6A6A", marginBottom: "2.5rem", maxWidth: 440 }}>
-            2014 doğumluyum. Kod yazmayı, problem çözmeyi ve dijital ürünler geliştirmeyi seviyorum. Küçük yaşta büyük işler çıkarmak için buradayım.
+{isEN ? 'Born in 2014. I love writing code, solving problems and building digital products. Here to do big things at a young age.' : '2014 doğumluyum. Kod yazmayı, problem çözmeyi ve dijital ürünler geliştirmeyi seviyorum. Küçük yaşta büyük işler çıkarmak için buradayım.'}
           </p>
           <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" as const }}>
             <Link href="/projeler" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#6B7F5E", color: "white", padding: "0.8rem 1.75rem", borderRadius: 50, textDecoration: "none", fontFamily: "sans-serif", fontSize: "0.9rem", fontWeight: 600 }}>
-              Projelerim <ArrowRight size={16} />
+{isEN ? 'Projects' : 'Projelerim'} <ArrowRight size={16} />
             </Link>
             <Link href="/hakkimda" style={{ display: "inline-flex", alignItems: "center", border: "1.5px solid #6B7F5E", color: "#6B7F5E", padding: "0.8rem 1.75rem", borderRadius: 50, textDecoration: "none", fontFamily: "sans-serif", fontSize: "0.9rem", fontWeight: 500 }}>
-              Hakkımda
+{isEN ? 'About Me' : 'Hakkımda'}
             </Link>
           </div>
           <GitHubStats />
@@ -62,9 +65,9 @@ export default function HomePage() {
       <section style={{ padding: "5rem 2rem", background: "rgba(107,127,94,0.04)" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "2.5rem" }}>
-            <h2 style={{ fontSize: "2rem", fontWeight: 400 }}>Öne Çıkan Projeler</h2>
+  <h2 style={{ fontSize: "2rem", fontWeight: 400 }}>{isEN ? "Featured Projects" : "Öne Çıkan Projeler"}</h2>
             <Link href="/projeler" style={{ fontFamily: "sans-serif", fontSize: "0.85rem", color: "#6B7F5E", textDecoration: "none", display: "flex", alignItems: "center", gap: "0.4rem" }}>
-              Tümünü Gör <ArrowRight size={14} />
+{isEN ? 'See All' : 'Tümünü Gör'} <ArrowRight size={14} />
             </Link>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "1.5rem" }}>
@@ -93,8 +96,8 @@ export default function HomePage() {
       {/* CTA */}
       <section style={{ padding: "5rem 2rem", textAlign: "center" as const }}>
         <div style={{ maxWidth: 600, margin: "0 auto" }}>
-          <h2 style={{ fontSize: "2.2rem", fontWeight: 400, marginBottom: "1rem" }}>Birlikte bir şeyler <span style={{ color: "#6B7F5E" }}>üretelim.</span></h2>
-          <p style={{ fontFamily: "sans-serif", color: "#7A7A7A", lineHeight: 1.7, marginBottom: "2rem" }}>Proje fikirlerin veya işbirliği tekliflerin için benimle iletişime geç.</p>
+<h2 style={{ fontSize: "2.2rem", fontWeight: 400, marginBottom: "1rem" }}>{isEN ? <>Let&apos;s build something <span style={{ color: "#6B7F5E" }}>together.</span></> : <>Birlikte bir şeyler <span style={{ color: "#6B7F5E" }}>üretelim.</span></>}</h2>
+<p style={{ fontFamily: "sans-serif", color: "#7A7A7A", lineHeight: 1.7, marginBottom: "2rem" }}>{isEN ? "Have a project idea or collaboration offer? Get in touch." : "Proje fikirlerin veya işbirliği tekliflerin için benimle iletişime geç."}</p>
           <Link href="/iletisim" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#6B7F5E", color: "white", padding: "0.9rem 2rem", borderRadius: 50, textDecoration: "none", fontFamily: "sans-serif", fontWeight: 600, fontSize: "0.95rem" }}>
             İletişime Geç <ArrowRight size={16} />
           </Link>
