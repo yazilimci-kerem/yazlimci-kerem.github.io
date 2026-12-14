@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Code2, Heart, Zap, BookOpen, Globe, Coffee } from "lucide-react";
@@ -126,6 +127,14 @@ export default function HakkimdaPage() {
               </div>
             </div>
           ))}
+        </div>
+        <div style={{ marginTop: "2.5rem", textAlign: "center" as const }}>
+          <Link
+            href="/yazilim-dilleri"
+            style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "rgba(107,127,94,0.1)", border: "1.5px solid rgba(107,127,94,0.25)", color: "#6B7F5E", padding: "0.6rem 1.4rem", borderRadius: 50, textDecoration: "none", fontFamily: "sans-serif", fontSize: "0.85rem", fontWeight: 600 }}
+          >
+            {lang === "en" ? "Explore my tech stack →" : "Tüm yazılım dillerimi gör →"}
+          </Link>
         </div>
       </section>
 
