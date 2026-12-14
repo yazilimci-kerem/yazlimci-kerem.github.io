@@ -65,7 +65,7 @@ export default function Navbar() {
           alt="KD"
           width={200}
           height={200}
-          style={{ borderRadius: 20, width: 200, height: 200, objectFit: "cover" }}
+          style={{ borderRadius: 10, width: 48, height: 48, objectFit: "cover" }}
           unoptimized
         />
       </Link>
