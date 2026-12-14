@@ -3,15 +3,10 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Kerem Demir — Yazılımcı",
-  description: "Kerem Demir'in kişisel portföy sitesi. Projeler, blog yazıları ve daha fazlası.",
-  keywords: ["Kerem Demir", "yazılımcı", "web geliştirme", "portföy"],
+  description: "Kerem Demir'in kişisel portföy sitesi. 12 yaşında yazılımcı, projeler ve blog.",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="tr">
       <body>{children}</body>
