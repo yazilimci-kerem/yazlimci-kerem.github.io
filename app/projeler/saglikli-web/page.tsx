@@ -99,8 +99,8 @@ export default function SaglikliWebPage() {
           <div style={{ marginBottom: "4rem" }}>
             <h2 style={{ fontSize: "1.5rem", fontWeight: 400, marginBottom: "1.5rem" }}>{t.videoTitle}</h2>
             <div style={{ borderRadius: 16, overflow: "hidden", boxShadow: "0 8px 40px rgba(0,0,0,0.12)" }}>
-              <video controls style={{ width: "100%", display: "block", background: "#1E1E1E" }} poster="/mockups/saglikli-web.png">
-                <source src="/videos/saglikli-web-intro.mp4" type="video/mp4" />
+              <video controls style={{ width: "100%", display: "block", background: "#1E1E1E" }} poster="/yazlimci-kerem.github.io/mockups/saglikli-web.png">
+                <source src="/yazlimci-kerem.github.io/videos/saglikli-web-intro.mp4" type="video/mp4" />
               </video>
             </div>
           </div>

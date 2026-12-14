@@ -82,9 +82,9 @@ export default function DrmVolkanPage() {
               <video
                 controls
                 style={{ width: "100%", display: "block", background: "#1E1E1E" }}
-                poster="/mockups/drmvolkan.png"
+                poster="/yazlimci-kerem.github.io/mockups/drmvolkan.png"
               >
-                <source src="/videos/drmvolkan-intro.mp4" type="video/mp4" />
+                <source src="/yazlimci-kerem.github.io/videos/drmvolkan-intro.mp4" type="video/mp4" />
               </video>
             </div>
           </div>
