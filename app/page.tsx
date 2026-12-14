@@ -61,6 +61,33 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* REFERENCES TICKER */}
+      <section style={{ padding: "2.5rem 0", background: "white", borderTop: "1px solid rgba(107,127,94,0.1)", borderBottom: "1px solid rgba(107,127,94,0.1)", overflow: "hidden" }}>
+        <style>{`
+          @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+          }
+          .ticker-track {
+            display: flex;
+            align-items: center;
+            width: max-content;
+            animation: ticker 18s linear infinite;
+          }
+          .ticker-track:hover { animation-play-state: paused; }
+        `}</style>
+        <div className="ticker-track">
+          {[1, 2].map((_, pass) => (
+            <div key={pass} style={{ display: "flex", alignItems: "center", gap: "3rem", paddingRight: "3rem" }}>
+              <Image src="/yazlimci-kerem.github.io/logos/drmvolkan-logo.png" alt="Dr. Volkan Demir" width={160} height={60} style={{ objectFit: "contain", opacity: 0.85 }} unoptimized />
+              <Image src="/yazlimci-kerem.github.io/logo.jpg" alt="KD" width={44} height={44} style={{ objectFit: "contain", borderRadius: "50%", opacity: 0.6 }} unoptimized />
+              <Image src="/yazlimci-kerem.github.io/logos/saglikli-logo.png" alt="Kerem'in Saglıklı Dunyası" width={160} height={60} style={{ objectFit: "contain", opacity: 0.85 }} unoptimized />
+              <Image src="/yazlimci-kerem.github.io/logo.jpg" alt="KD" width={44} height={44} style={{ objectFit: "contain", borderRadius: "50%", opacity: 0.6 }} unoptimized />
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* QUICK PROJECTS */}
       <section style={{ padding: "5rem 2rem", background: "rgba(107,127,94,0.04)" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
