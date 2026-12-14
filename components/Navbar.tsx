@@ -53,7 +53,7 @@ export default function Navbar() {
       }}
     >
       <Link href="/" style={{ display: "flex", alignItems: "center", gap: "0.6rem", textDecoration: "none" }}>
-        <Image src="/logo.jpg" alt="KD" width={36} height={36} style={{ borderRadius: 8 }} unoptimized />
+        <Image src="/yazlimci-kerem.github.io/logo.jpg" alt="KD" width={36} height={36} style={{ borderRadius: 8 }} unoptimized />
         <span style={{ fontFamily: "sans-serif", fontSize: "0.85rem", fontWeight: 600, color: "#6B7F5E", letterSpacing: "0.05em" }}>KD</span>
       </Link>
 

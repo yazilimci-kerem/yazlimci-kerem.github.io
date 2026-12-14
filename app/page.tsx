@@ -64,25 +64,35 @@ export default function HomePage() {
       {/* REFERENCES TICKER */}
       <section style={{ padding: "2.5rem 0", background: "white", borderTop: "1px solid rgba(107,127,94,0.1)", borderBottom: "1px solid rgba(107,127,94,0.1)", overflow: "hidden" }}>
         <style>{`
-          @keyframes ticker {
+          @keyframes kd-ticker {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
           }
-          .ticker-track {
+          .kd-ticker-track {
             display: flex;
             align-items: center;
             width: max-content;
-            animation: ticker 18s linear infinite;
+            animation: kd-ticker 12s linear infinite;
+            will-change: transform;
           }
-          .ticker-track:hover { animation-play-state: paused; }
+          .kd-ticker-track:hover { animation-play-state: paused; }
+          .kd-ticker-item { display: flex; align-items: center; padding: 0 2.5rem; border-right: 1px solid rgba(107,127,94,0.15); }
         `}</style>
-        <div className="ticker-track">
-          {[1, 2].map((_, pass) => (
-            <div key={pass} style={{ display: "flex", alignItems: "center", gap: "3rem", paddingRight: "3rem" }}>
-              <Image src="/yazlimci-kerem.github.io/logos/drmvolkan-logo.png" alt="Dr. Volkan Demir" width={160} height={60} style={{ objectFit: "contain", opacity: 0.85 }} unoptimized />
-              <Image src="/yazlimci-kerem.github.io/logo.jpg" alt="KD" width={44} height={44} style={{ objectFit: "contain", borderRadius: "50%", opacity: 0.6 }} unoptimized />
-              <Image src="/yazlimci-kerem.github.io/logos/saglikli-logo.png" alt="Kerem'in Saglıklı Dunyası" width={160} height={60} style={{ objectFit: "contain", opacity: 0.85 }} unoptimized />
-              <Image src="/yazlimci-kerem.github.io/logo.jpg" alt="KD" width={44} height={44} style={{ objectFit: "contain", borderRadius: "50%", opacity: 0.6 }} unoptimized />
+        <div className="kd-ticker-track">
+          {[0, 1, 2, 3].map((pass) => (
+            <div key={pass} style={{ display: "contents" }}>
+              <div className="kd-ticker-item">
+                <Image src="/yazlimci-kerem.github.io/logos/drmvolkan-logo.png" alt="Dr. Volkan Demir" width={150} height={56} style={{ objectFit: "contain", opacity: 0.82 }} unoptimized />
+              </div>
+              <div className="kd-ticker-item" style={{ padding: "0 2rem" }}>
+                <Image src="/yazlimci-kerem.github.io/logo.jpg" alt="KD" width={40} height={40} style={{ objectFit: "contain", borderRadius: "50%", opacity: 0.5 }} unoptimized />
+              </div>
+              <div className="kd-ticker-item">
+                <Image src="/yazlimci-kerem.github.io/logos/saglikli-logo.png" alt="Kerem&#39;in Saglıklı Dunyası" width={150} height={56} style={{ objectFit: "contain", opacity: 0.82 }} unoptimized />
+              </div>
+              <div className="kd-ticker-item" style={{ padding: "0 2rem" }}>
+                <Image src="/yazlimci-kerem.github.io/logo.jpg" alt="KD" width={40} height={40} style={{ objectFit: "contain", borderRadius: "50%", opacity: 0.5 }} unoptimized />
+              </div>
             </div>
           ))}
         </div>
@@ -100,7 +110,7 @@ export default function HomePage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "1.5rem" }}>
             {[
               { title: "Uzm. Dr. Mustafa Volkan Demir", desc: "Profesyonel sağlık web sitesi", url: "https://drmvolkandemir.com", tag: "Web" },
-              { title: "Kerem'in Sağlıklı Dünyası Instagram Hesabı", desc: "Binlerce takipçiye ulaşan sağlık içerikleri", url: "https://www.instagram.com/kereminsagliklidunyasi", tag: "İçerik" },
+              { title: "Kerem'in Sağlıklı Dünyası Instagram Hesabı", desc: "142 takipçili sağlıklı yaşam içerikleri", url: "https://www.instagram.com/kereminsagliklidunyasi", tag: "İçerik" },
               { title: "Kerem'in Sağlıklı Dünyası Web Sitesi", desc: "Sağlık & wellness web uygulaması", url: "https://kereminsagliklidunyasi.vercel.app", tag: "Vercel" },
             ].map((p) => (
               <a key={p.title} href={p.url} target="_blank" rel="noopener noreferrer"
