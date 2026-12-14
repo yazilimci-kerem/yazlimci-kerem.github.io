@@ -121,21 +121,7 @@ export default function Home() {
               {item}
             </a>
           ))}
-          <Link
-            href="/admin"
-            style={{
-              background: "#6B7F5E",
-              color: "white",
-              padding: "0.4rem 1rem",
-              borderRadius: 20,
-              textDecoration: "none",
-              fontSize: "0.85rem",
-              fontFamily: "sans-serif",
-              fontWeight: 500,
-            }}
-          >
-            Admin
-          </Link>
+
         </div>
       </nav>
 
