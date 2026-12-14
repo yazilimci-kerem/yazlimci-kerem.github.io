@@ -12,3 +12,63 @@ body {
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: #F5F0EB; }
 ::-webkit-scrollbar-thumb { background: #6B7F5E; border-radius: 3px; }
+
+/* ── Mobile Responsive ── */
+@media (max-width: 768px) {
+  /* Hero */
+  .hero-grid { grid-template-columns: 1fr !important; padding: 6rem 1.25rem 3rem !important; gap: 2.5rem !important; }
+  .hero-photo { display: none !important; }
+
+  /* Projects grid */
+  .proj-grid { grid-template-columns: 1fr !important; }
+  .proj-grid-2 { grid-template-columns: 1fr !important; }
+
+  /* About grid */
+  .about-grid { grid-template-columns: 1fr !important; }
+  .about-photo { display: none !important; }
+  .skills-grid { grid-template-columns: 1fr 1fr !important; }
+
+  /* Blog grid */
+  .blog-grid { grid-template-columns: 1fr !important; }
+
+  /* Contact grid */
+  .contact-grid { grid-template-columns: 1fr !important; }
+
+  /* Detail page grid */
+  .detail-grid { grid-template-columns: 1fr !important; }
+  .tech-grid { grid-template-columns: 1fr 1fr !important; }
+
+  /* Yazılım Dilleri */
+  .lang-stack { flex-direction: column !important; align-items: stretch !important; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 2rem !important; }
+
+  /* General */
+  h1 { font-size: clamp(2rem, 8vw, 2.8rem) !important; }
+  h2 { font-size: clamp(1.5rem, 6vw, 2rem) !important; }
+
+  /* Nav mobile */
+  .nav-links { display: none !important; }
+  .nav-menu-btn { display: flex !important; }
+  .nav-open .nav-links {
+    display: flex !important;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    top: 0;
+    background: rgba(245,240,235,0.98);
+    backdrop-filter: blur(16px);
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    z-index: 200;
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-grid { grid-template-columns: 1fr !important; }
+  .footer-grid { grid-template-columns: 1fr !important; }
+  .tech-grid { grid-template-columns: 1fr !important; }
+}

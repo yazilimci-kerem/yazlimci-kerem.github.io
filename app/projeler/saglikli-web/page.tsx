@@ -105,7 +105,7 @@ export default function SaglikliWebPage() {
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3rem" }}>
+          <div className="detail-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3rem" }}>
             <div>
               <h2 style={{ fontSize: "1.4rem", fontWeight: 400, marginBottom: "1.25rem" }}>{t.aboutTitle}</h2>
               <p style={{ fontFamily: "sans-serif", fontSize: "0.92rem", lineHeight: 1.8, color: "#555", marginBottom: "1rem" }}>{t.about1}</p>
@@ -160,7 +160,7 @@ export default function SaglikliWebPage() {
             </div>
 
             {/* Features grid */}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: "1rem" }}>
+            <div className="tech-grid" style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: "1rem" }}>
               {t.subFeatures.map((f) => (
                 <div key={f.t} style={{ background: "white", borderRadius: 14, padding: "1.5rem", boxShadow: "0 2px 20px rgba(0,0,0,0.04)", display: "flex", gap: "1rem", alignItems: "start" }}>
                   <span style={{ fontSize: "1.75rem" }}>{f.icon}</span>

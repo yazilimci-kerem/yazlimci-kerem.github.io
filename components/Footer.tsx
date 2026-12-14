@@ -7,7 +7,7 @@ export default function Footer() {
     <footer style={{ background: "#111111", color: "rgba(255,255,255,0.55)", paddingTop: "5rem" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 2rem" }}>
         {/* Top grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: "3rem", paddingBottom: "4rem", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+        <div className="footer-grid" style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: "3rem", paddingBottom: "4rem", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
           {/* Brand */}
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1.25rem" }}>
