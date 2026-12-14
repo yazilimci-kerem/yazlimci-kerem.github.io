@@ -24,12 +24,14 @@ export default function AdminPage() {
   const [auth, setAuth] = useState(false);
   const [pw, setPw] = useState("");
   const [err, setErr] = useState("");
-  const [tab, setTab] = useState<"messages"|"blog"|"projects"|"agents">("messages");
+  const [tab, setTab] = useState<"messages"|"blog"|"projects"|"agents"|"settings">("messages");
+  const [igCount, setIgCount] = useState("");
+  const [igSaved, setIgSaved] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [selected, setSelected] = useState<Message|null>(null);
   const [selAgent, setSelAgent] = useState<Agent|null>(null);
 
-  useEffect(() => { if (auth) setMessages(JSON.parse(localStorage.getItem("kd_messages") || "[]")); }, [auth]);
+  useEffect(() => { if (auth) { setMessages(JSON.parse(localStorage.getItem("kd_messages") || "[]")); setIgCount(localStorage.getItem("kd_instagram_followers") || "142"); } }, [auth]);
 
   const login = (e: React.FormEvent) => { e.preventDefault(); if (pw === "kerem2014") { setAuth(true); setErr(""); } else setErr("Hatalı şifre."); };
   const markRead = (id: number) => { const u = messages.map(m => m.id===id?{...m,read:true}:m); setMessages(u); localStorage.setItem("kd_messages", JSON.stringify(u)); };
@@ -60,6 +62,7 @@ export default function AdminPage() {
     { id:"blog" as const, label:"Blog", icon:<FileText size={16}/> },
     { id:"projects" as const, label:"Projeler", icon:<FolderKanban size={16}/> },
     { id:"agents" as const, label:"AI Ofisi", icon:<Bot size={16}/> },
+    { id:"settings" as const, label:"Ayarlar", icon:<TrendingUp size={16}/> },
   ];
 
   return (
@@ -307,6 +310,41 @@ export default function AdminPage() {
                   {STATUS_LABELS[k as AgentStatus]}
                 </div>
               ))}
+            </div>
+          </div>
+        )}
+
+        {/* SETTINGS */}
+        {tab==="settings" && (
+          <div>
+            <div style={{ marginBottom:"1.75rem" }}>
+              <h2 style={{ fontSize:"1.4rem", fontWeight:400, marginBottom:"0.25rem" }}>Ayarlar</h2>
+              <p style={{ fontFamily:"sans-serif", fontSize:"0.8rem", color:"#7A7A7A" }}>Site istatistiklerini buradan güncelleyebilirsin.</p>
+            </div>
+            <div style={{ background:"white", borderRadius:16, padding:"2rem", maxWidth:420, boxShadow:"0 2px 20px rgba(0,0,0,0.04)" }}>
+              <div style={{ display:"flex", alignItems:"center", gap:"0.6rem", marginBottom:"1.25rem" }}>
+                <span style={{ fontSize:"1.4rem" }}>📱</span>
+                <div>
+                  <div style={{ fontFamily:"sans-serif", fontWeight:700, fontSize:"0.9rem" }}>Instagram Takipçi Sayısı</div>
+                  <div style={{ fontFamily:"sans-serif", fontSize:"0.75rem", color:"#7A7A7A" }}>Ana sayfada ve istatistiklerde gösterilir</div>
+                </div>
+              </div>
+              <div style={{ display:"flex", gap:"0.75rem", alignItems:"center" }}>
+                <input
+                  type="number"
+                  value={igCount}
+                  onChange={e => { setIgCount(e.target.value); setIgSaved(false); }}
+                  placeholder="142"
+                  style={{ flex:1, padding:"0.7rem 1rem", border:"1.5px solid rgba(107,127,94,0.25)", borderRadius:10, fontFamily:"sans-serif", fontSize:"1rem", color:"#2C2C2C", background:"#F5F0EB", outline:"none" }}
+                />
+                <button
+                  onClick={() => { localStorage.setItem("kd_instagram_followers", igCount); setIgSaved(true); setTimeout(()=>setIgSaved(false),2000); }}
+                  style={{ background:"#6B7F5E", color:"white", border:"none", borderRadius:10, padding:"0.7rem 1.25rem", fontFamily:"sans-serif", fontSize:"0.85rem", fontWeight:600, cursor:"pointer", whiteSpace:"nowrap" as const }}
+                >
+                  {igSaved ? "✓ Kaydedildi" : "Kaydet"}
+                </button>
+              </div>
+              {igSaved && <p style={{ fontFamily:"sans-serif", fontSize:"0.75rem", color:"#22c55e", marginTop:"0.75rem" }}>Ana sayfayı yenile — değişiklik görünecek.</p>}
             </div>
           </div>
         )}

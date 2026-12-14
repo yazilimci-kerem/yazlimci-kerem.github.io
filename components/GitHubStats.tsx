@@ -3,37 +3,31 @@
 import { useState, useEffect } from "react";
 
 interface Stats {
-  repos: number;
-  followers: number;
+  repos: number | null;
   instagram: string;
   yearStart: number;
 }
 
 export default function GitHubStats() {
-  const [stats, setStats] = useState<Stats>({ repos: 0, followers: 0, instagram: "5K+", yearStart: 2021 });
-  const [loaded, setLoaded] = useState(false);
+  const [stats, setStats] = useState<Stats>({ repos: null, instagram: "142", yearStart: 2025 });
 
   useEffect(() => {
+    const ig = localStorage.getItem("kd_instagram_followers") || "142";
+    setStats((prev) => ({ ...prev, instagram: ig }));
+
     fetch("https://api.github.com/users/yazilimci-kerem")
       .then((r) => r.json())
       .then((data) => {
-        setStats((prev) => ({
-          ...prev,
-          repos: data.public_repos || 3,
-          followers: data.followers || 0,
-        }));
-        setLoaded(true);
+        setStats((prev) => ({ ...prev, repos: data.public_repos ?? 3 }));
       })
-      .catch(() => {
-        setStats({ repos: 3, followers: 0, instagram: "5K+", yearStart: 2021 });
-        setLoaded(true);
-      });
+      .catch(() => {});
   }, []);
 
   const experience = new Date().getFullYear() - stats.yearStart;
+  const repoDisplay = stats.repos === null ? "..." : `${stats.repos}`;
 
   const items = [
-    { n: loaded ? `${stats.repos}` : "...", l: "GitHub Repo" },
+    { n: repoDisplay, l: "GitHub Repo" },
     { n: `${experience}+`, l: "Yıl Deneyim" },
     { n: stats.instagram, l: "Instagram" },
   ];
