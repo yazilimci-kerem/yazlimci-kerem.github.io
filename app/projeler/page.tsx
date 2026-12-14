@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ExternalLink, Globe, Heart, Zap } from "lucide-react";
@@ -9,7 +10,7 @@ const PROJECTS = [
     id: "drmvolkan",
     title: "Dr. Volkan Demir",
     subtitle: "drmvolkandemir.com",
-    description: "Aile büyüğüm Dr. Volkan Demir için geliştirdiğim profesyonel sağlık web sitesi. Modern tasarım, hızlı yükleme süreleri ve kullanıcı dostu arayüzüyle hasta bilgilendirmesi için kapsamlı bir platform. Next.js ile sunucu taraflı render, SEO optimizasyonu ve mobil uyumluluk sağlandı.",
+    description: "Babam Dr. Volkan Demir için geliştirdiğim profesyonel sağlık web sitesi. Modern tasarım, hızlı yükleme süreleri ve kullanıcı dostu arayüzüyle hasta bilgilendirmesi için kapsamlı bir platform. Next.js ile sunucu taraflı render, SEO optimizasyonu ve mobil uyumluluk sağlandı.",
     url: "https://drmvolkandemir.com",
     tags: ["Next.js", "TypeScript", "Sağlık", "SEO"],
     icon: <Globe size={28} />,
@@ -18,7 +19,7 @@ const PROJECTS = [
     year: "2024",
   },
   {
-    id: "instagram",
+    id: "saglikli-instagram",
     title: "Kerem'in Sağlıklı Dünyası",
     subtitle: "instagram.com/kereminsagliklidunyasi",
     description: "Sağlıklı yaşam, beslenme ve spor üzerine içerikler ürettiğim Instagram hesabım. Genç yaşta sağlıklı yaşamı yaymak amacıyla kurdum; binlerce kişiye ulaşmayı başardım. Düzenli içerik üretimi, görsel tasarım ve topluluk yönetimi deneyimi kazandırdı.",
@@ -104,6 +105,12 @@ export default function ProjelerPage() {
                 >
                   Ziyaret Et <ExternalLink size={14} />
                 </a>
+                <Link
+                  href={`/projeler/${project.id}`}
+                  style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", border: `1.5px solid ${project.color}`, color: project.color, padding: "0.65rem 1.25rem", borderRadius: 40, textDecoration: "none", fontFamily: "sans-serif", fontSize: "0.85rem", fontWeight: 600, marginLeft: "0.75rem" }}
+                >
+                  Detaylar
+                </Link>
               </div>
 
               {/* Visual side */}

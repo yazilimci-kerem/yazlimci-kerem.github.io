@@ -12,7 +12,7 @@ const SKILLS = [
 ];
 
 const TIMELINE = [
-  { year: "2024", title: "drmvolkandemir.com", desc: "Aile büyüğüm için profesyonel sağlık web sitesi geliştirdim." },
+  { year: "2024", title: "drmvolkandemir.com", desc: "Babam için profesyonel sağlık web sitesi geliştirdim." },
   { year: "2023", title: "Kerem'in Sağlıklı Dünyası", desc: "Instagram ve Vercel'de sağlık platformunu kurdum, 5K+ takipçiye ulaştım." },
   { year: "2022", title: "İlk Web Projeleri", desc: "HTML, CSS ve JavaScript öğrenerek ilk web sitelerimi yayınladım." },
   { year: "2021", title: "Kod Yolculuğu", desc: "7 yaşında başladığım merakı, 2021'de ciddiye alarak öğrenmeye koyuldum." },

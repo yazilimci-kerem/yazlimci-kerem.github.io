@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
@@ -72,6 +73,7 @@ export default function BlogPage() {
 
       {/* FEATURED POST */}
       <section style={{ padding: "0 2rem 2rem", maxWidth: 900, margin: "0 auto" }}>
+        <Link href={`/blog/${POSTS[0].id}`} style={{ textDecoration: "none", display: "block" }}>
         <div
           style={{
             background: "#2C2C2C",
@@ -99,14 +101,15 @@ export default function BlogPage() {
             <span style={{ fontFamily: "sans-serif", fontSize: "0.8rem", color: "rgba(255,255,255,0.4)" }}>{POSTS[0].readTime} okuma</span>
           </div>
         </div>
+        </Link>
       </section>
 
       {/* POSTS GRID */}
       <section style={{ padding: "1rem 2rem 6rem", maxWidth: 900, margin: "0 auto" }}>
         <div style={{ display: "flex", flexDirection: "column" as const, gap: "1.25rem" }}>
           {POSTS.slice(1).map((post) => (
+            <Link key={post.id} href={`/blog/${post.id}`} style={{ textDecoration: "none", color: "inherit", display: "block" }}>
             <article
-              key={post.id}
               style={{
                 background: "white",
                 borderRadius: 16,
@@ -146,6 +149,7 @@ export default function BlogPage() {
                 </div>
               </div>
             </article>
+            </Link>
           ))}
         </div>
       </section>

@@ -6,6 +6,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRight, Code2, ExternalLink } from "lucide-react";
+import GitHubStats from "@/components/GitHubStats";
 
 export default function HomePage() {
   const [visible, setVisible] = useState(false);
@@ -36,14 +37,7 @@ export default function HomePage() {
               Hakkımda
             </Link>
           </div>
-          <div style={{ display: "flex", gap: "2rem", marginTop: "3rem" }}>
-            {[{ n: "10+", l: "Proje" }, { n: "3+", l: "Yıl Deneyim" }, { n: "5K+", l: "Instagram" }].map((s) => (
-              <div key={s.l}>
-                <div style={{ fontSize: "1.6rem", fontWeight: 300, color: "#6B7F5E" }}>{s.n}</div>
-                <div style={{ fontFamily: "sans-serif", fontSize: "0.75rem", color: "#7A7A7A" }}>{s.l}</div>
-              </div>
-            ))}
-          </div>
+          <GitHubStats />
         </div>
 
         <div style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(24px)", transition: "all 0.8s ease 0.2s", display: "flex", justifyContent: "center", position: "relative" as const }}>
