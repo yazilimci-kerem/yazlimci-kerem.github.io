@@ -11,7 +11,7 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1.25rem" }}>
-              <Image src="/yazlimci-kerem.github.io/logo.jpg" alt="KD" width={44} height={44} style={{ borderRadius: 10 }} unoptimized />
+              <Image src="/yazlimci-kerem.github.io/logo.jpg" alt="KD" width={64} height={64} style={{ borderRadius: 14 }} unoptimized />
               <div>
                 <div style={{ color: "white", fontFamily: "sans-serif", fontWeight: 700, fontSize: "1rem" }}>Kerem Demir</div>
                 <div style={{ fontFamily: "sans-serif", fontSize: "0.7rem", color: "rgba(255,255,255,0.3)" }}>Yazılımcı · 12 Yaşında</div>
