@@ -20,7 +20,18 @@ export default function HomePage() {
       <Navbar />
 
       {/* HERO */}
-      <section style={{ minHeight: "100vh", display: "grid", gridTemplateColumns: "1fr 1fr", alignItems: "center", maxWidth: 1100, margin: "0 auto", padding: "7rem 2rem 4rem", gap: "4rem" }}>
+      <section style={{ position: "relative" as const, minHeight: "100vh", overflow: "hidden" }}>
+        {/* Background video */}
+        <video
+          autoPlay muted loop playsInline
+          style={{ position: "absolute" as const, inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.18, zIndex: 0 }}
+        >
+          <source src="/yazlimci-kerem.github.io/videos/kerem-intro.mp4" type="video/mp4" />
+        </video>
+        {/* Overlay gradient */}
+        <div style={{ position: "absolute" as const, inset: 0, background: "linear-gradient(135deg, rgba(245,240,235,0.92) 55%, rgba(245,240,235,0.75) 100%)", zIndex: 1 }} />
+        {/* Content */}
+        <div style={{ position: "relative" as const, zIndex: 2, display: "grid", gridTemplateColumns: "1fr 1fr", alignItems: "center", maxWidth: 1100, margin: "0 auto", padding: "7rem 2rem 4rem", gap: "4rem", minHeight: "100vh" }}>
         <div style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(24px)", transition: "all 0.8s ease" }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "rgba(107,127,94,0.12)", color: "#6B7F5E", padding: "0.35rem 0.9rem", borderRadius: 20, fontFamily: "sans-serif", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase" as const, marginBottom: "1.5rem" }}>
             <span style={{ width: 6, height: 6, background: "#6B7F5E", borderRadius: "50%", display: "inline-block" }} />
@@ -58,6 +69,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+        </div>
         </div>
       </section>
 
