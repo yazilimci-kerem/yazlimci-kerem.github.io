@@ -42,7 +42,7 @@ export default function Navbar() {
         left: 0,
         right: 0,
         zIndex: 100,
-        padding: "1rem 2rem",
+        padding: "0.5rem 2rem",
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
@@ -53,7 +53,7 @@ export default function Navbar() {
       }}
     >
       <Link href="/" style={{ display: "flex", alignItems: "center", gap: "0.6rem", textDecoration: "none" }}>
-        <Image src="/yazlimci-kerem.github.io/logo.jpg" alt="KD" width={48} height={48} style={{ borderRadius: 10 }} unoptimized />
+        <Image src="/yazlimci-kerem.github.io/logo.jpg" alt="KD" width={200} height={200} style={{ borderRadius: 20, width: 200, height: 200, objectFit: "cover" }} unoptimized />
       </Link>
 
       <div style={{ display: "flex", gap: "2rem", alignItems: "center" }}>
