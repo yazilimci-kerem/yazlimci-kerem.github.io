@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Next.js build outputs
+.next/
+out/
+
+# Debug
+npm-debug.log*
+
+# Misc
+.DS_Store
+*.pem
+README.md.bak
