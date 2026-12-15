@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Send, CheckCircle, Mail, MapPin, Clock, Share2, GitBranch } from "lucide-react";
 import { useLang } from "@/components/LangContext";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 const T = {
   tr: {
@@ -46,6 +47,7 @@ const ICON_MAP: Record<string, React.ReactNode> = {
 
 export default function IletisimPage() {
   const { lang } = useLang();
+  const mob = useIsMobile();
   const t = T[lang];
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [sent, setSent] = useState(false);
@@ -70,8 +72,8 @@ export default function IletisimPage() {
   return (
     <div style={{ background: "#F5F0EB" }}>
       <Navbar />
-      <section style={{ padding: "8rem 2rem 6rem", maxWidth: 1100, margin: "0 auto" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", gap: "5rem", alignItems: "start" }}>
+      <section style={{ padding: mob ? "6rem 1.25rem 4rem" : "8rem 2rem 6rem", maxWidth: 1100, margin: "0 auto" }}>
+        <div style={{ display: "grid", gridTemplateColumns: mob ? "1fr" : "1fr 1.5fr", gap: mob ? "2.5rem" : "5rem", alignItems: "start" }}>
           <div>
             <p style={{ fontFamily: "sans-serif", fontSize: "0.75rem", letterSpacing: "0.3em", color: "#6B7F5E", textTransform: "uppercase" as const, marginBottom: "1rem" }}>{t.label}</p>
             <h1 style={{ fontSize: "clamp(2rem,4vw,3rem)", fontWeight: 400, lineHeight: 1.15, marginBottom: "1.25rem" }}>
@@ -109,7 +111,7 @@ export default function IletisimPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column" as const, gap: "1.25rem" }}>
-                <div className="contact-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+                <div style={{ display: "grid", gridTemplateColumns: mob ? "1fr" : "1fr 1fr", gap: "1rem" }}>
                   <div>
                     <label style={labelStyle}>{t.nameLabel}</label>
                     <input type="text" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t.namePlaceholder} style={inputStyle} />

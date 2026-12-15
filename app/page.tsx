@@ -8,11 +8,13 @@ import Footer from "@/components/Footer";
 import { ArrowRight, Code2, ExternalLink } from "lucide-react";
 import GitHubStats from "@/components/GitHubStats";
 import { useLang } from "@/components/LangContext";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 export default function HomePage() {
   const [visible, setVisible] = useState(false);
   const { lang } = useLang();
   const isEN = lang === "en";
+  const mob = useIsMobile();
   useEffect(() => { setTimeout(() => setVisible(true), 100); }, []);
 
   return (
@@ -31,7 +33,7 @@ export default function HomePage() {
         {/* Overlay gradient */}
         <div style={{ position: "absolute" as const, inset: 0, background: "linear-gradient(135deg, rgba(245,240,235,0.92) 55%, rgba(245,240,235,0.75) 100%)", zIndex: 1 }} />
         {/* Content */}
-        <div className="hero-grid" style={{ position: "relative" as const, zIndex: 2, display: "grid", gridTemplateColumns: "1fr 1fr", alignItems: "center", maxWidth: 1100, margin: "0 auto", padding: "7rem 2rem 4rem", gap: "4rem", minHeight: "100vh" }}>
+        <div className="hero-grid" style={{ position: "relative" as const, zIndex: 2, display: "grid", gridTemplateColumns: mob ? "1fr" : "1fr 1fr", alignItems: "center", maxWidth: 1100, margin: "0 auto", padding: mob ? "5.5rem 1.25rem 3rem" : "7rem 2rem 4rem", gap: mob ? "2rem" : "4rem", minHeight: "100vh" }}>
         <div style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(24px)", transition: "all 0.8s ease" }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "rgba(107,127,94,0.12)", color: "#6B7F5E", padding: "0.35rem 0.9rem", borderRadius: 20, fontFamily: "sans-serif", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase" as const, marginBottom: "1.5rem" }}>
             <span style={{ width: 6, height: 6, background: "#6B7F5E", borderRadius: "50%", display: "inline-block" }} />
@@ -54,7 +56,7 @@ export default function HomePage() {
           <GitHubStats />
         </div>
 
-        <div className="hero-photo" style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(24px)", transition: "all 0.8s ease 0.2s", display: "flex", justifyContent: "center", position: "relative" as const }}>
+        <div style={{ display: mob ? "none" : "flex", opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(24px)", transition: "all 0.8s ease 0.2s", justifyContent: "center", position: "relative" as const }}>
           <div style={{ position: "relative" as const, width: 380, height: 460 }}>
             <div style={{ position: "absolute" as const, inset: -16, background: "rgba(107,127,94,0.08)", borderRadius: 32, transform: "rotate(3deg)" }} />
             <div style={{ position: "absolute" as const, inset: -8, border: "2px solid rgba(107,127,94,0.2)", borderRadius: 28, transform: "rotate(-1deg)" }} />
@@ -119,7 +121,7 @@ export default function HomePage() {
 {isEN ? 'See All' : 'Tümünü Gör'} <ArrowRight size={14} />
             </Link>
           </div>
-          <div className="proj-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "1.5rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: mob ? "1fr" : "repeat(3,1fr)", gap: "1.5rem" }}>
             {[
               { title: "Uzm. Dr. Mustafa Volkan Demir", desc: "Profesyonel sağlık web sitesi", url: "https://drmvolkandemir.com", tag: "Web" },
               { title: "Kerem'in Sağlıklı Dünyası Instagram Hesabı", desc: "142 takipçili sağlıklı yaşam içerikleri", url: "https://www.instagram.com/kereminsagliklidunyasi", tag: "İçerik" },

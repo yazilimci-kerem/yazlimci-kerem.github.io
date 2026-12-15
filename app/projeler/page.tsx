@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ExternalLink, Globe, Heart, Zap } from "lucide-react";
 import { useLang } from "@/components/LangContext";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 const PROJECTS_TR = [
   { id: "drmvolkan", title: "Uzm. Dr. Mustafa Volkan Demir", subtitle: "drmvolkandemir.com", description: "Babam Uzm. Dr. Mustafa Volkan Demir için geliştirdiğim profesyonel sağlık web sitesi. Modern tasarım, hızlı yükleme süreleri ve kullanıcı dostu arayüzüyle hasta bilgilendirmesi için kapsamlı bir platform. Next.js ile sunucu taraflı render, SEO optimizasyonu ve mobil uyumluluk sağlandı.", url: "https://drmvolkandemir.com", tags: ["Next.js", "TypeScript", "Sağlık", "SEO"], color: "#6B7F5E", status: "Aktif", year: "2026" },
@@ -27,6 +28,7 @@ const T = {
 
 export default function ProjelerPage() {
   const { lang } = useLang();
+  const mob = useIsMobile();
   const t = T[lang];
   const PROJECTS = lang === "tr" ? PROJECTS_TR : PROJECTS_EN;
 

@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Code2, Heart, Zap, BookOpen, Globe, Coffee } from "lucide-react";
 import { useLang } from "@/components/LangContext";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 const T = {
   tr: {
@@ -71,14 +72,15 @@ const ICONS = [<Code2 size={22} key="c" />, <Heart size={22} key="h" />, <Zap si
 export default function HakkimdaPage() {
   const { lang } = useLang();
   const t = T[lang];
+  const mob = useIsMobile();
 
   return (
     <div style={{ background: "#F5F0EB" }}>
       <Navbar />
 
       {/* HERO */}
-      <section style={{ padding: "8rem 2rem 5rem", maxWidth: 1100, margin: "0 auto" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "5rem", alignItems: "center" }}>
+      <section style={{ padding: mob ? "6rem 1.25rem 3rem" : "8rem 2rem 5rem", maxWidth: 1100, margin: "0 auto" }}>
+        <div style={{ display: "grid", gridTemplateColumns: mob ? "1fr" : "1fr 1fr", gap: mob ? "2rem" : "5rem", alignItems: "center" }}>
           <div style={{ position: "relative" as const, height: 500 }}>
             <div style={{ position: "absolute" as const, inset: 0, background: "rgba(107,127,94,0.08)", borderRadius: 32, transform: "rotate(-2deg)" }} />
             <div style={{ position: "relative" as const, height: "100%", borderRadius: 24, overflow: "hidden", boxShadow: "0 24px 80px rgba(0,0,0,0.1)" }}>
@@ -101,7 +103,7 @@ export default function HakkimdaPage() {
       <section style={{ padding: "4rem 2rem", background: "rgba(107,127,94,0.04)" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <h2 style={{ fontSize: "1.8rem", fontWeight: 400, marginBottom: "2.5rem", textAlign: "center" as const }}>{t.valuesTitle}</h2>
-          <div className="skills-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "1.5rem" }}>
+          <div className="skills-grid" style={{ display: "grid", gridTemplateColumns: mob ? "1fr" : "repeat(3,1fr)", gap: "1.5rem" }}>
             {t.values.map((v, i) => (
               <div key={v.title} style={{ background: "white", borderRadius: 16, padding: "1.5rem", boxShadow: "0 2px 20px rgba(0,0,0,0.04)" }}>
                 <div style={{ color: "#6B7F5E", marginBottom: "0.75rem" }}>{ICONS[i]}</div>
@@ -116,7 +118,7 @@ export default function HakkimdaPage() {
       {/* SKILLS */}
       <section style={{ padding: "5rem 2rem", maxWidth: 1100, margin: "0 auto" }}>
         <h2 style={{ fontSize: "1.8rem", fontWeight: 400, marginBottom: "2.5rem" }}>{t.techTitle}</h2>
-        <div className="skills-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "2rem" }}>
+        <div className="skills-grid" style={{ display: "grid", gridTemplateColumns: mob ? "1fr 1fr" : "repeat(3,1fr)", gap: "2rem" }}>
           {t.skills.map((s) => (
             <div key={s.cat}>
               <div style={{ fontFamily: "sans-serif", fontSize: "0.75rem", letterSpacing: "0.15em", textTransform: "uppercase" as const, color: "#6B7F5E", fontWeight: 600, marginBottom: "1rem" }}>{s.cat}</div>

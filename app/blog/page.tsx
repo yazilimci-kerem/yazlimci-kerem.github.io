@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
 import { useLang } from "@/components/LangContext";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 const POSTS_TR = [
   { id: "genc-yazilimci", title: "Genç Yazılımcı Olmak: Zorluklarım ve Öğrendiklerim", date: "14 Aralık 2026", tag: "Kişisel", readTime: "5 dk", excerpt: "12 yaşında kod yazmak hem heyecan verici hem korkutucu. Öğrenirken yapılan hataların aslında ne kadar değerli olduğunu ve bu yolda karşılaştığım zorlukları anlatıyorum.", color: "#6B7F5E" },
@@ -27,6 +28,7 @@ const T = {
 
 export default function BlogPage() {
   const { lang } = useLang();
+  const mob = useIsMobile();
   const t = T[lang];
   const POSTS = lang === "tr" ? POSTS_TR : POSTS_EN;
 
