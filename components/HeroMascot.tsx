@@ -2,269 +2,304 @@
 
 export default function HeroMascot() {
   return (
-    <div style={{ position: "relative", width: "100%", maxWidth: 340, margin: "0 auto" }}>
+    <div style={{ position: "relative", width: "100%", maxWidth: 420, margin: "0 auto" }}>
       <style>{`
-        @keyframes kd-hero-float {
-          0%,100% { transform: translateY(0px) rotate(-1.5deg); }
-          50%      { transform: translateY(-18px) rotate(1.5deg); }
+        @keyframes kd-float {
+          0%,100% { transform: translateY(0px) rotate(-2deg); }
+          50%      { transform: translateY(-22px) rotate(2deg); }
         }
-        @keyframes kd-cape-sway {
-          0%,100% { transform: skewY(0deg) scaleX(1); }
-          40%      { transform: skewY(4deg) scaleX(1.06); }
-          70%      { transform: skewY(-2deg) scaleX(0.97); }
+        @keyframes kd-cape {
+          0%,100% { transform: rotate(-4deg) skewY(0deg); }
+          40%      { transform: rotate(6deg) skewY(5deg); }
+          70%      { transform: rotate(-2deg) skewY(-2deg); }
         }
-        @keyframes kd-screen-blink {
-          0%,88%,100% { opacity:1; }
-          92%,96%     { opacity:0; }
+        @keyframes kd-blink {
+          0%,90%,100% { transform: scaleY(1); }
+          95%          { transform: scaleY(0.08); }
         }
-        @keyframes kd-glow-pulse {
-          0%,100% { opacity:.25; transform:scale(1); }
-          50%     { opacity:.45; transform:scale(1.12); }
+        @keyframes kd-cursor {
+          0%,49%  { opacity:1; }
+          50%,100% { opacity:0; }
         }
-        @keyframes kd-star-spin {
-          0%   { transform:rotate(0deg) scale(1);   opacity:1; }
-          50%  { transform:rotate(180deg) scale(1.3); opacity:.8; }
-          100% { transform:rotate(360deg) scale(1);   opacity:1; }
+        @keyframes kd-glow {
+          0%,100% { opacity:.2; transform:scale(1); }
+          50%     { opacity:.5; transform:scale(1.15); }
         }
-        @keyframes kd-tag-orbit1 {
-          from { transform:rotate(0deg)   translateX(118px) rotate(0deg); }
-          to   { transform:rotate(360deg) translateX(118px) rotate(-360deg); }
+        @keyframes kd-orbit1 {
+          from { transform:rotate(0deg)   translateX(130px) rotate(0deg); }
+          to   { transform:rotate(360deg) translateX(130px) rotate(-360deg); }
         }
-        @keyframes kd-tag-orbit2 {
-          from { transform:rotate(130deg)   translateX(100px) rotate(-130deg); }
-          to   { transform:rotate(490deg)   translateX(100px) rotate(-490deg); }
+        @keyframes kd-orbit2 {
+          from { transform:rotate(120deg)  translateX(112px) rotate(-120deg); }
+          to   { transform:rotate(480deg)  translateX(112px) rotate(-480deg); }
         }
-        @keyframes kd-tag-orbit3 {
-          from { transform:rotate(255deg)   translateX(110px) rotate(-255deg); }
-          to   { transform:rotate(615deg)   translateX(110px) rotate(-615deg); }
+        @keyframes kd-orbit3 {
+          from { transform:rotate(240deg)  translateX(122px) rotate(-240deg); }
+          to   { transform:rotate(600deg)  translateX(122px) rotate(-600deg); }
         }
-        @keyframes kd-speed-line {
-          0%,100% { opacity:.18; transform:translateX(0); }
-          50%     { opacity:.35; transform:translateX(-6px); }
+        @keyframes kd-star {
+          0%   { transform:rotate(0deg) scale(1); opacity:1; }
+          50%  { transform:rotate(180deg) scale(1.4); opacity:.7; }
+          100% { transform:rotate(360deg) scale(1); opacity:1; }
         }
-        .kd-hero-wrap { animation: kd-hero-float 4.5s ease-in-out infinite; }
-        .kd-cape-g    { animation: kd-cape-sway  3.2s ease-in-out infinite; transform-origin:50% 10%; }
-        .kd-cursor    { animation: kd-screen-blink 2s step-end infinite; }
-        .kd-glow-bg   { animation: kd-glow-pulse 3.5s ease-in-out infinite; }
-        .kd-star      { animation: kd-star-spin 8s linear infinite; }
-        .kd-star2     { animation: kd-star-spin 10s linear infinite reverse; }
-        .kd-orbit1    { animation: kd-tag-orbit1 7s  linear infinite; }
-        .kd-orbit2    { animation: kd-tag-orbit2 10s linear infinite; }
-        .kd-orbit3    { animation: kd-tag-orbit3 13s linear infinite; }
-        .kd-spd       { animation: kd-speed-line 3.2s ease-in-out infinite; }
+        @keyframes kd-speed {
+          0%,100% { opacity:.2; transform:translateX(0); }
+          50%     { opacity:.45; transform:translateX(-8px); }
+        }
+        @keyframes kd-pulse {
+          0%,100% { opacity:.12; }
+          50%     { opacity:.3; }
+        }
+        .kd-body    { animation: kd-float  5s ease-in-out infinite; transform-origin: 50% 50%; }
+        .kd-cape-g  { animation: kd-cape   3.5s ease-in-out infinite; transform-origin: 115px 150px; }
+        .kd-eye-l   { animation: kd-blink  4s ease-in-out infinite; transform-origin: 100px 95px; }
+        .kd-eye-r   { animation: kd-blink  4s ease-in-out infinite 0.1s; transform-origin: 130px 95px; }
+        .kd-cur     { animation: kd-cursor 1.1s step-end infinite; }
+        .kd-glow    { animation: kd-glow   3s ease-in-out infinite; }
+        .kd-t1      { animation: kd-orbit1 7s linear infinite; }
+        .kd-t2      { animation: kd-orbit2 10s linear infinite; }
+        .kd-t3      { animation: kd-orbit3 14s linear infinite; }
+        .kd-s1      { animation: kd-star   7s linear infinite; transform-origin: 32px 56px; }
+        .kd-s2      { animation: kd-star   9s linear infinite reverse; transform-origin: 185px 70px; }
+        .kd-s3      { animation: kd-star   11s linear infinite; transform-origin: 44px 190px; }
+        .kd-spd     { animation: kd-speed  3s ease-in-out infinite; }
+        .kd-ring    { animation: kd-pulse  2.5s ease-in-out infinite; }
       `}</style>
 
-      {/* Background glow */}
-      <div className="kd-glow-bg" style={{
-        position: "absolute", inset: "5%", borderRadius: "50%",
-        background: "radial-gradient(circle at 50% 55%, rgba(107,127,94,0.22) 0%, transparent 68%)",
+      {/* Glow halo */}
+      <div className="kd-glow" style={{
+        position: "absolute", inset: "0%", borderRadius: "50%",
+        background: "radial-gradient(ellipse at 55% 60%, rgba(107,127,94,0.35) 0%, rgba(107,127,94,0.08) 50%, transparent 70%)",
         pointerEvents: "none",
       }} />
 
-      {/* Orbiting code tags */}
+      {/* Orbit container */}
       <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
-        <div className="kd-orbit1">
-          <span style={{ background:"#F7DF1E", color:"#1a1a1a", fontFamily:"monospace", fontSize:"0.6rem", fontWeight:800, padding:"3px 7px", borderRadius:20, boxShadow:"0 2px 10px #F7DF1E60", whiteSpace:"nowrap" }}>{"</>"}</span>
+        <div className="kd-t1">
+          <span style={{ background:"#F7DF1E", color:"#111", fontFamily:"monospace", fontSize:"0.65rem", fontWeight:900, padding:"4px 9px", borderRadius:24, boxShadow:"0 3px 12px rgba(247,223,30,0.5)", whiteSpace:"nowrap" }}>{"</>"}</span>
         </div>
-        <div className="kd-orbit2">
-          <span style={{ background:"#3178C6", color:"white", fontFamily:"monospace", fontSize:"0.6rem", fontWeight:800, padding:"3px 7px", borderRadius:20, boxShadow:"0 2px 10px #3178C660", whiteSpace:"nowrap" }}>TS</span>
+        <div className="kd-t2">
+          <span style={{ background:"#3178C6", color:"#fff", fontFamily:"monospace", fontSize:"0.65rem", fontWeight:900, padding:"4px 9px", borderRadius:24, boxShadow:"0 3px 12px rgba(49,120,198,0.5)" }}>TS</span>
         </div>
-        <div className="kd-orbit3">
-          <span style={{ background:"#4A5A40", color:"white", fontFamily:"monospace", fontSize:"0.6rem", fontWeight:800, padding:"3px 7px", borderRadius:20, boxShadow:"0 2px 10px #4A5A4060", whiteSpace:"nowrap" }}>npm</span>
+        <div className="kd-t3">
+          <span style={{ background:"#4A5A40", color:"#fff", fontFamily:"monospace", fontSize:"0.65rem", fontWeight:900, padding:"4px 9px", borderRadius:24, boxShadow:"0 3px 12px rgba(74,90,64,0.4)" }}>npm</span>
         </div>
       </div>
 
-      {/* Main character */}
-      <svg className="kd-hero-wrap" viewBox="0 0 240 320" style={{ width:"100%", filter:"drop-shadow(0 24px 48px rgba(0,0,0,0.18))", overflow:"visible" }}>
+      <svg className="kd-body" viewBox="0 0 230 340" style={{ width:"100%", overflow:"visible", filter:"drop-shadow(0 30px 60px rgba(0,0,0,0.2))" }}>
         <defs>
-          <radialGradient id="kd-skin" cx="38%" cy="30%" r="65%">
-            <stop offset="0%" stopColor="#FDDCB4"/>
-            <stop offset="100%" stopColor="#E8A87C"/>
+          {/* Skin */}
+          <radialGradient id="g-skin" cx="40%" cy="30%" r="68%">
+            <stop offset="0%" stopColor="#FFE0B5"/>
+            <stop offset="70%" stopColor="#FFBE82"/>
+            <stop offset="100%" stopColor="#E8984A"/>
           </radialGradient>
-          <radialGradient id="kd-suit" cx="30%" cy="25%" r="70%">
-            <stop offset="0%" stopColor="#9AB58E"/>
-            <stop offset="55%" stopColor="#6B7F5E"/>
-            <stop offset="100%" stopColor="#3D4F34"/>
-          </radialGradient>
-          <radialGradient id="kd-suit-dark" cx="30%" cy="25%" r="70%">
-            <stop offset="0%" stopColor="#7A9070"/>
-            <stop offset="100%" stopColor="#3D4F34"/>
-          </radialGradient>
-          <linearGradient id="kd-cape" x1="0%" y1="0%" x2="80%" y2="100%">
-            <stop offset="0%" stopColor="#9AB58E"/>
-            <stop offset="50%" stopColor="#6B7F5E"/>
+          {/* Suit main */}
+          <linearGradient id="g-suit" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#8DB87E"/>
+            <stop offset="45%" stopColor="#6B7F5E"/>
+            <stop offset="100%" stopColor="#3A4D31"/>
+          </linearGradient>
+          {/* Suit dark */}
+          <linearGradient id="g-suit-d" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#5A7050"/>
             <stop offset="100%" stopColor="#2D3D26"/>
           </linearGradient>
-          <radialGradient id="kd-hair" cx="50%" cy="15%" r="75%">
-            <stop offset="0%" stopColor="#4A3220"/>
-            <stop offset="100%" stopColor="#1E1008"/>
-          </radialGradient>
-          <linearGradient id="kd-laptop" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#0d2040"/>
-            <stop offset="100%" stopColor="#060e1c"/>
+          {/* Cape */}
+          <linearGradient id="g-cape" x1="10%" y1="0%" x2="90%" y2="100%">
+            <stop offset="0%" stopColor="#A0C090"/>
+            <stop offset="40%" stopColor="#6B7F5E"/>
+            <stop offset="100%" stopColor="#243018"/>
           </linearGradient>
-          <filter id="kd-shadow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="3" dy="5" stdDeviation="5" floodColor="#1a1a1a" floodOpacity="0.25"/>
+          {/* Hair */}
+          <radialGradient id="g-hair" cx="45%" cy="20%" r="70%">
+            <stop offset="0%" stopColor="#5C3D1E"/>
+            <stop offset="100%" stopColor="#180E04"/>
+          </radialGradient>
+          {/* Laptop screen */}
+          <linearGradient id="g-screen" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#0F2545"/>
+            <stop offset="100%" stopColor="#05101F"/>
+          </linearGradient>
+          {/* Eye iris */}
+          <radialGradient id="g-iris" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stopColor="#4A7A4A"/>
+            <stop offset="100%" stopColor="#1C3A1C"/>
+          </radialGradient>
+          {/* Drop shadows */}
+          <filter id="f-shadow" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="2" dy="4" stdDeviation="4" floodColor="#1a1a1a" floodOpacity="0.22"/>
           </filter>
-          <filter id="kd-glow-f">
-            <feGaussianBlur stdDeviation="3" result="b"/>
+          <filter id="f-glow">
+            <feGaussianBlur stdDeviation="2.5" result="b"/>
             <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="f-head" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="2" dy="6" stdDeviation="6" floodColor="#1a1a1a" floodOpacity="0.18"/>
           </filter>
         </defs>
 
-        {/* ── Speed lines (behind everything) ── */}
-        <g className="kd-spd" stroke="#6B7F5E" strokeLinecap="round" fill="none">
-          <line x1="6"  y1="145" x2="48" y2="143" strokeWidth="2.5" opacity=".35"/>
-          <line x1="4"  y1="162" x2="44" y2="159" strokeWidth="1.8" opacity=".22"/>
-          <line x1="10" y1="178" x2="46" y2="176" strokeWidth="1.2" opacity=".15"/>
+        {/* ── SPEED LINES ── */}
+        <g className="kd-spd" fill="none" strokeLinecap="round">
+          <line x1="4"  y1="148" x2="52" y2="145" stroke="#6B7F5E" strokeWidth="3" opacity=".28"/>
+          <line x1="2"  y1="168" x2="46" y2="165" stroke="#6B7F5E" strokeWidth="2" opacity=".18"/>
+          <line x1="8"  y1="188" x2="48" y2="186" stroke="#6B7F5E" strokeWidth="1.4" opacity=".12"/>
+          <line x1="12" y1="130" x2="50" y2="128" stroke="#6B7F5E" strokeWidth="1.8" opacity=".15"/>
         </g>
 
-        {/* ── CAPE (behind body) ── */}
+        {/* ── CAPE ── */}
         <g className="kd-cape-g">
-          {/* Main cape */}
-          <path d="M110,140 Q60,160 32,210 Q28,230 36,240 Q60,220 85,195 Q105,175 115,155 Z"
-                fill="url(#kd-cape)" opacity=".96"/>
-          {/* Cape inner shadow fold */}
-          <path d="M110,142 Q75,165 55,195 Q52,205 60,210 Q80,188 100,168 Q110,158 114,148 Z"
-                fill="#2D3D26" opacity=".45"/>
+          <path d="M113,148 Q55,170 25,225 Q20,248 32,255 Q62,235 90,206 Q110,184 118,162 Z"
+                fill="url(#g-cape)" opacity=".95"/>
+          {/* Cape crease/fold shadow */}
+          <path d="M113,150 Q72,174 50,206 Q46,218 56,224 Q78,200 102,175 Q112,163 116,153 Z"
+                fill="#243018" opacity=".4"/>
           {/* Cape highlight edge */}
-          <path d="M110,140 Q90,155 72,180" stroke="#9AB58E" strokeWidth="1.5" fill="none" opacity=".5"/>
+          <path d="M113,148 Q88,163 68,190 Q60,202 62,214" stroke="rgba(180,220,160,0.5)" strokeWidth="2" fill="none" strokeLinecap="round"/>
           {/* KD on cape */}
-          <text x="62" y="192" fontFamily="'Arial Black',sans-serif" fontSize="11" fontWeight="900"
-                fill="rgba(255,255,255,0.22)" textAnchor="middle" transform="rotate(-38,62,192)">KD</text>
+          <text x="62" y="202" fontFamily="'Arial Black',sans-serif" fontSize="12" fontWeight="900"
+                fill="rgba(255,255,255,0.18)" textAnchor="middle" transform="rotate(-38,62,202)">KD</text>
         </g>
 
         {/* ── LEGS ── */}
-        {/* Right leg (back, darker) */}
-        <path d="M118,210 Q128,240 132,270 Q124,274 116,270 Q112,245 106,215 Z"
-              fill="url(#kd-suit-dark)"/>
+        {/* Right leg (back) */}
+        <path d="M120,218 Q132,255 136,284 Q127,289 118,284 Q114,258 108,222 Z" fill="url(#g-suit-d)"/>
         {/* Left leg (front) */}
-        <path d="M100,210 Q94,240 90,268 Q98,273 106,269 Q110,246 114,215 Z"
-              fill="url(#kd-suit)"/>
+        <path d="M100,218 Q92,255 88,282 Q97,288 108,284 Q112,258 116,222 Z" fill="url(#g-suit)"/>
         {/* Boots */}
-        <ellipse cx="111" cy="271" rx="11" ry="6" fill="#1E1008" transform="rotate(-5 111 271)"/>
-        <ellipse cx="98"  cy="270" rx="11" ry="6" fill="#2C1A10" transform="rotate( 5  98 270)"/>
-        {/* Boot highlight */}
-        <ellipse cx="108" cy="268" rx="4" ry="2" fill="rgba(255,255,255,0.1)" transform="rotate(-5 108 268)"/>
-        <ellipse cx="95"  cy="267" rx="4" ry="2" fill="rgba(255,255,255,0.1)" transform="rotate( 5  95 267)"/>
+        <ellipse cx="113" cy="285" rx="13" ry="7" fill="#18100A" transform="rotate(-4 113 285)"/>
+        <ellipse cx="96"  cy="284" rx="13" ry="7" fill="#241A10" transform="rotate( 5  96 284)"/>
+        {/* Boot shine */}
+        <ellipse cx="110" cy="282" rx="5"  ry="2.2" fill="rgba(255,255,255,0.12)" transform="rotate(-4 110 282)"/>
+        <ellipse cx="93"  cy="281" rx="5"  ry="2.2" fill="rgba(255,255,255,0.1)"  transform="rotate( 5  93 281)"/>
 
-        {/* ── LEFT ARM (trailing) ── */}
-        <path d="M94,152 Q68,138 54,128 Q49,132 51,138 Q66,150 88,166 Z"
-              fill="url(#kd-suit)"/>
-        {/* Left glove */}
-        <ellipse cx="52" cy="135" rx="9" ry="7" fill="#3D4F34" transform="rotate(-25 52 135)"/>
-        <ellipse cx="52" cy="133" rx="4" ry="2.5" fill="rgba(255,255,255,0.1)" transform="rotate(-25 52 133)"/>
+        {/* ── LEFT ARM (trailing/angled back) ── */}
+        <path d="M95,158 Q62,142 46,130 Q40,135 43,142 Q60,156 90,172 Z" fill="url(#g-suit)"/>
+        <ellipse cx="43" cy="137" rx="10" ry="8" fill="#3A4D31" transform="rotate(-28 43 137)"/>
+        <ellipse cx="43" cy="134" rx="5" ry="3" fill="rgba(255,255,255,0.1)" transform="rotate(-28 43 134)"/>
 
         {/* ── TORSO ── */}
-        <ellipse cx="110" cy="175" rx="32" ry="40" fill="url(#kd-suit)" filter="url(#kd-shadow)"/>
-        {/* Suit highlight */}
-        <ellipse cx="100" cy="160" rx="13" ry="18" fill="rgba(255,255,255,0.09)"/>
-        {/* Suit seam lines */}
-        <path d="M96,155 L96,205" stroke="rgba(255,255,255,0.08)" strokeWidth="1" fill="none"/>
-        <path d="M124,155 L124,205" stroke="rgba(0,0,0,0.1)" strokeWidth="1" fill="none"/>
+        <ellipse cx="112" cy="182" rx="34" ry="42" fill="url(#g-suit)" filter="url(#f-shadow)"/>
+        {/* Torso highlight */}
+        <ellipse cx="100" cy="165" rx="14" ry="20" fill="rgba(255,255,255,0.08)"/>
+        {/* Suit seams */}
+        <line x1="96"  y1="160" x2="96"  y2="215" stroke="rgba(255,255,255,0.07)" strokeWidth="1.2"/>
+        <line x1="128" y1="160" x2="128" y2="215" stroke="rgba(0,0,0,0.1)" strokeWidth="1.2"/>
 
         {/* ── KD CHEST BADGE ── */}
-        <circle cx="110" cy="168" r="13" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" strokeWidth="1.2"/>
-        <circle cx="110" cy="168" r="10" fill="rgba(107,127,94,0.3)"/>
-        <text x="110" y="172" fontFamily="'Arial Black',sans-serif" fontSize="8" fontWeight="900"
-              fill="white" textAnchor="middle" filter="url(#kd-glow-f)">KD</text>
+        <circle cx="112" cy="174" r="15" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.4)" strokeWidth="1.5"/>
+        <circle cx="112" cy="174" r="12" fill="rgba(107,127,94,0.35)"/>
+        <text x="112" y="178.5" fontFamily="'Arial Black',sans-serif" fontSize="9" fontWeight="900"
+              fill="white" textAnchor="middle" filter="url(#f-glow)">KD</text>
 
         {/* ── BELT ── */}
-        <rect x="80" y="208" width="60" height="9" rx="4.5" fill="#2D3D26"/>
-        <circle cx="110" cy="212" r="5" fill="#6B7F5E" stroke="rgba(255,255,255,0.3)" strokeWidth="1"/>
+        <rect x="80" y="216" width="64" height="10" rx="5" fill="#243018"/>
+        <circle cx="112" cy="221" r="6" fill="#6B7F5E" stroke="rgba(255,255,255,0.35)" strokeWidth="1.2"/>
+        <circle cx="112" cy="221" r="3" fill="rgba(255,255,255,0.3)"/>
 
         {/* ── RIGHT ARM (forward, holding laptop) ── */}
-        <path d="M126,155 Q150,170 164,185 Q160,191 155,190 Q140,177 118,166 Z"
-              fill="url(#kd-suit-dark)"/>
-        {/* Right glove */}
-        <ellipse cx="158" cy="188" rx="9" ry="7" fill="#3D4F34" transform="rotate(15 158 188)"/>
+        <path d="M129,160 Q156,178 172,196 Q167,203 161,201 Q143,185 120,170 Z" fill="url(#g-suit-d)"/>
+        <ellipse cx="165" cy="199" rx="10" ry="8" fill="#3A4D31" transform="rotate(18 165 199)"/>
 
         {/* ── LAPTOP ── */}
-        <g filter="url(#kd-glow-f)" transform="translate(148,170)">
-          {/* Laptop back/base */}
-          <rect x="-24" y="-4" width="44" height="28" rx="4" fill="#222"/>
+        <g filter="url(#f-glow)" transform="translate(158,180)">
+          {/* Body */}
+          <rect x="-27" y="-5" width="50" height="32" rx="4.5" fill="#1a1a1a"/>
           {/* Screen */}
-          <rect x="-21" y="-1" width="38" height="22" rx="3" fill="url(#kd-laptop)"/>
-          {/* Code lines on screen */}
-          <rect x="-17" y="3"  width="22" height="2.5" rx="1.2" fill="#F7DF1E" opacity=".85"/>
-          <rect x="-17" y="8"  width="16" height="2.5" rx="1.2" fill="#6B7F5E" opacity=".85"/>
-          <rect x="-17" y="13" width="20" height="2.5" rx="1.2" fill="#3178C6" opacity=".85"/>
-          {/* Blinking cursor */}
-          <rect className="kd-cursor" x="5" y="13" width="2" height="2.5" rx=".5" fill="white"/>
+          <rect x="-24" y="-2" width="44" height="25" rx="3.5" fill="url(#g-screen)"/>
+          {/* Code line 1 - yellow */}
+          <rect x="-20" y="3"  width="26" height="3" rx="1.5" fill="#F7DF1E" opacity=".9"/>
+          {/* Code line 2 - green */}
+          <rect x="-20" y="9"  width="18" height="3" rx="1.5" fill="#6EC97A" opacity=".85"/>
+          {/* Code line 3 - blue */}
+          <rect x="-20" y="15" width="22" height="3" rx="1.5" fill="#6EB4F7" opacity=".85"/>
+          {/* Cursor */}
+          <rect className="kd-cur" x="4" y="15" width="2.5" height="3" rx=".8" fill="white"/>
           {/* Screen glow */}
-          <ellipse cx="0" cy="10" rx="22" ry="13" fill="rgba(107,127,94,0.12)"/>
+          <ellipse cx="0" cy="11" rx="25" ry="15" fill="rgba(107,127,94,0.1)"/>
           {/* Laptop base */}
-          <rect x="-26" y="24" width="48" height="5" rx="2.5" fill="#111"/>
-          {/* Hinge line */}
-          <line x1="-21" y1="24" x2="21" y2="24" stroke="rgba(255,255,255,0.08)" strokeWidth="1"/>
+          <rect x="-29" y="27" width="54" height="6" rx="3" fill="#111"/>
         </g>
 
         {/* ── NECK ── */}
-        <rect x="104" y="116" width="16" height="22" rx="5" fill="url(#kd-skin)"/>
+        <rect x="105" y="122" width="17" height="24" rx="6" fill="url(#g-skin)"/>
 
         {/* ── COLLAR ── */}
-        <path d="M88,118 Q112,132 134,118 Q124,112 112,110 Q100,112 88,118 Z" fill="#3D4F34"/>
-        <path d="M94,118 Q112,128 130,118" stroke="rgba(255,255,255,0.1)" strokeWidth="1" fill="none"/>
+        <path d="M86,124 Q113,138 138,124 Q128,117 113,115 Q98,117 86,124 Z" fill="#3A4D31"/>
+        <path d="M94,124 Q113,133 132,124" stroke="rgba(255,255,255,0.1)" strokeWidth="1" fill="none"/>
 
         {/* ── HEAD ── */}
-        <ellipse cx="112" cy="90" rx="34" ry="36" fill="url(#kd-skin)" filter="url(#kd-shadow)"/>
-        {/* Chin/jaw shape */}
-        <path d="M82,105 Q88,130 112,133 Q136,130 142,105" fill="url(#kd-skin)"/>
+        <ellipse cx="113" cy="90" rx="36" ry="38" fill="url(#g-skin)" filter="url(#f-head)"/>
+        {/* Chin */}
+        <path d="M82,108 Q88,134 113,138 Q138,134 144,108" fill="url(#g-skin)"/>
 
         {/* ── EAR ── */}
-        <ellipse cx="78" cy="92" rx="6" ry="8" fill="url(#kd-skin)"/>
-        <ellipse cx="78" cy="92" rx="3.5" ry="5" fill="#E8A87C"/>
+        <ellipse cx="77" cy="93" rx="7" ry="9" fill="url(#g-skin)"/>
+        <ellipse cx="77" cy="93" rx="4"   ry="6" fill="#FFBE82"/>
+        <ellipse cx="77" cy="93" rx="2.5" ry="4" fill="#E8984A" opacity=".5"/>
 
         {/* ── HAIR ── */}
-        {/* Main hair mass */}
-        <path d="M80,74 Q84,46 112,42 Q140,40 148,58 Q152,70 146,80 Q136,60 112,58 Q88,58 80,74 Z"
-              fill="url(#kd-hair)"/>
-        {/* Front hair detail / tuft */}
-        <path d="M82,74 Q88,56 100,54 Q95,65 86,76 Z" fill="url(#kd-hair)"/>
-        {/* Side sideburn */}
-        <path d="M78,80 Q72,90 74,104 Q78,96 82,86 Z" fill="url(#kd-hair)"/>
+        {/* Main mass */}
+        <path d="M80,76 Q84,44 113,40 Q142,38 150,58 Q155,72 148,84 Q138,62 113,60 Q88,60 80,76 Z" fill="url(#g-hair)"/>
+        {/* Side tuft */}
+        <path d="M82,76 Q88,56 102,54 Q96,66 86,78 Z" fill="url(#g-hair)"/>
+        {/* Temple */}
+        <path d="M78,82 Q70,94 73,108 Q77,98 83,88 Z" fill="url(#g-hair)"/>
         {/* Swept-back hero flow */}
-        <path d="M144,62 Q156,50 158,36 Q148,30 140,38 Q144,50 142,62 Z" fill="url(#kd-hair)"/>
-        {/* Hair highlight */}
-        <path d="M94,52 Q108,46 118,50" stroke="rgba(255,255,255,0.12)" strokeWidth="3" strokeLinecap="round" fill="none"/>
+        <path d="M146,65 Q160,52 162,36 Q150,28 142,38 Q147,52 144,65 Z" fill="url(#g-hair)"/>
+        {/* Hair shine */}
+        <path d="M94,52 Q109,45 122,50" stroke="rgba(255,255,255,0.14)" strokeWidth="4" strokeLinecap="round" fill="none"/>
 
         {/* ── EYES ── */}
-        {/* Left eye */}
-        <ellipse cx="98"  cy="90" rx="7.5" ry="8.5" fill="white"/>
-        <ellipse cx="99"  cy="91" rx="5"   ry="5.5" fill="#2C4A2C"/>
-        <ellipse cx="100" cy="90" rx="2.8" ry="3.2" fill="#0a1a0a"/>
-        <ellipse cx="101.5" cy="88.5" rx="1.3" ry="1.3" fill="white"/>
-        {/* Right eye */}
-        <ellipse cx="124" cy="90" rx="7.5" ry="8.5" fill="white"/>
-        <ellipse cx="125" cy="91" rx="5"   ry="5.5" fill="#2C4A2C"/>
-        <ellipse cx="126" cy="90" rx="2.8" ry="3.2" fill="#0a1a0a"/>
-        <ellipse cx="127.5" cy="88.5" rx="1.3" ry="1.3" fill="white"/>
+        {/* Left eye white */}
+        <ellipse cx="98"  cy="91" rx="8.5" ry="9.5" fill="white"/>
+        {/* Left iris */}
+        <g className="kd-eye-l">
+          <ellipse cx="99"  cy="92" rx="6"   ry="6.5" fill="url(#g-iris)"/>
+          <ellipse cx="100" cy="91" rx="3.2" ry="3.5" fill="#06100A"/>
+          <ellipse cx="102" cy="89" rx="1.6" ry="1.6" fill="white"/>
+          <ellipse cx="98"  cy="93" rx="0.8" ry="0.8" fill="rgba(255,255,255,0.4)"/>
+        </g>
+        {/* Right eye white */}
+        <ellipse cx="128" cy="91" rx="8.5" ry="9.5" fill="white"/>
+        {/* Right iris */}
+        <g className="kd-eye-r">
+          <ellipse cx="129" cy="92" rx="6"   ry="6.5" fill="url(#g-iris)"/>
+          <ellipse cx="130" cy="91" rx="3.2" ry="3.5" fill="#06100A"/>
+          <ellipse cx="132" cy="89" rx="1.6" ry="1.6" fill="white"/>
+          <ellipse cx="128" cy="93" rx="0.8" ry="0.8" fill="rgba(255,255,255,0.4)"/>
+        </g>
 
-        {/* ── EYEBROWS (heroic / determined) ── */}
-        <path d="M91,81 Q97,77 105,79" stroke="#2C1A10" strokeWidth="3" strokeLinecap="round" fill="none"/>
-        <path d="M118,79 Q124,77 130,81" stroke="#2C1A10" strokeWidth="3" strokeLinecap="round" fill="none"/>
+        {/* ── EYEBROWS (angled, determined) ── */}
+        <path d="M89,80 Q95,75 106,78" stroke="#2C1808" strokeWidth="3.5" strokeLinecap="round" fill="none"/>
+        <path d="M120,78 Q127,75 133,80" stroke="#2C1808" strokeWidth="3.5" strokeLinecap="round" fill="none"/>
 
         {/* ── NOSE ── */}
-        <path d="M112,96 Q108,104 110,108 Q112,110 114,108 Q116,104 112,96" fill="#E8A87C" opacity=".45"/>
+        <path d="M113,97 Q109,106 111,111 Q113,113 115,111 Q117,106 113,97" fill="#E8984A" opacity=".5"/>
 
-        {/* ── MOUTH (confident half-smile) ── */}
-        <path d="M101,117 Q112,124 123,117" stroke="#C47A4A" strokeWidth="2.2" strokeLinecap="round" fill="none"/>
-        <path d="M109,117 Q112,120 115,117" stroke="#C47A4A" strokeWidth="1.2" fill="none" opacity=".5"/>
+        {/* ── MOUTH (confident smile) ── */}
+        <path d="M101,122 Q113,130 125,122" stroke="#C07840" strokeWidth="2.5" strokeLinecap="round" fill="none"/>
+        {/* Teeth */}
+        <path d="M105,122 Q113,127 121,122 Q117,118 109,118 Z" fill="white" opacity=".6"/>
 
-        {/* ── CHEEK BLUSH ── */}
-        <ellipse cx="90"  cy="104" rx="8" ry="5" fill="rgba(255,140,100,0.13)"/>
-        <ellipse cx="134" cy="104" rx="8" ry="5" fill="rgba(255,140,100,0.13)"/>
+        {/* ── CHEEKS ── */}
+        <ellipse cx="88"  cy="107" rx="9" ry="5.5" fill="rgba(255,130,80,0.14)"/>
+        <ellipse cx="138" cy="107" rx="9" ry="5.5" fill="rgba(255,130,80,0.14)"/>
 
         {/* ── SPARKLE STARS ── */}
-        <g className="kd-star" style={{ transformOrigin: "38px 60px" }}>
-          <path d="M38,54 L40,47 L42,54 L49,56 L42,58 L40,65 L38,58 L31,56 Z" fill="#F7DF1E" opacity=".8"/>
+        <g className="kd-s1">
+          <path d="M32,50 L34,43 L36,50 L43,52 L36,54 L34,61 L32,54 L25,52 Z" fill="#F7DF1E" opacity=".9"/>
         </g>
-        <g className="kd-star2" style={{ transformOrigin: "172px 115px" }}>
-          <path d="M172,110 L173.5,105 L175,110 L180,111.5 L175,113 L173.5,118 L172,113 L167,111.5 Z" fill="#6B7F5E" opacity=".7"/>
+        <g className="kd-s2">
+          <path d="M185,65 L186.5,60 L188,65 L193,66.5 L188,68 L186.5,73 L185,68 L180,66.5 Z" fill="#8DB87E" opacity=".8"/>
         </g>
-        <g className="kd-star" style={{ transformOrigin: "50px 200px", animationDelay: "1.5s" }}>
-          <path d="M50,196 L51.5,192 L53,196 L57,197.5 L53,199 L51.5,203 L50,199 L46,197.5 Z" fill="#3178C6" opacity=".6"/>
+        <g className="kd-s3">
+          <path d="M44,186 L45.2,182 L46.4,186 L50,187.2 L46.4,188.4 L45.2,192 L44,188.4 L40,187.2 Z" fill="#3178C6" opacity=".7"/>
         </g>
+
+        {/* ── BACKGROUND RING ── */}
+        <circle className="kd-ring" cx="113" cy="195" r="90" fill="none" stroke="rgba(107,127,94,0.18)" strokeWidth="1.5"/>
+        <circle className="kd-ring" cx="113" cy="185" r="68" fill="none" stroke="rgba(107,127,94,0.1)" strokeWidth="1" style={{ animationDelay: "1s" }}/>
       </svg>
     </div>
   );

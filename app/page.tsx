@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { ArrowRight, Code2, ExternalLink, Star, Zap, Heart } from "lucide-react";
+import { ArrowRight, ExternalLink, Star, Zap, Heart, Code2 } from "lucide-react";
 import GitHubStats from "@/components/GitHubStats";
 import HeroMascot from "@/components/HeroMascot";
 import { useLang } from "@/components/LangContext";
@@ -73,24 +73,10 @@ export default function HomePage() {
             <GitHubStats />
           </div>
 
-          <div style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(28px)", transition: "all 0.9s ease 0.3s", display: "flex", justifyContent: "center", alignItems: "center", flexDirection: "column", gap: "2rem" }}>
-            {!mob && (
-              <div style={{ position: "relative", width: 320, height: 390 }}>
-                <div style={{ position: "absolute", inset: -16, background: "rgba(107,127,94,0.08)", borderRadius: 32, transform: "rotate(3deg)" }} />
-                <div style={{ position: "absolute", inset: -8, border: "2px solid rgba(107,127,94,0.2)", borderRadius: 28, transform: "rotate(-1deg)" }} />
-                <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 24, overflow: "hidden", boxShadow: "0 24px 80px rgba(0,0,0,0.12)" }}>
-                  <Image src="/yazlimci-kerem.github.io/kerem.webp" alt="Kerem Demir" fill style={{ objectFit: "cover", objectPosition: "top center" }} unoptimized priority />
-                </div>
-                <div style={{ position: "absolute", bottom: 20, left: -24, background: "white", borderRadius: 16, padding: "0.75rem 1rem", boxShadow: "0 8px 32px rgba(0,0,0,0.1)", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                  <Code2 size={18} style={{ color: "#6B7F5E" }} />
-                  <div>
-                    <div style={{ fontFamily: "sans-serif", fontSize: "0.75rem", fontWeight: 700, color: "#2C2C2C" }}>TypeScript</div>
-                    <div style={{ fontFamily: "sans-serif", fontSize: "0.65rem", color: "#7A7A7A" }}>Favori Dil</div>
-                  </div>
-                </div>
-              </div>
-            )}
-            <HeroMascot />
+          <div style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(28px)", transition: "all 0.9s ease 0.3s", display: "flex", justifyContent: "center", alignItems: "center" }}>
+            <div style={{ width: "100%", maxWidth: mob ? 300 : 440 }}>
+              <HeroMascot />
+            </div>
           </div>
         </div>
       </section>
