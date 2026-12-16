@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRight, Code2, ExternalLink, Star, Zap, Heart } from "lucide-react";
 import GitHubStats from "@/components/GitHubStats";
+import HeroMascot from "@/components/HeroMascot";
 import { useLang } from "@/components/LangContext";
 import { useIsMobile } from "@/hooks/useIsMobile";
 
@@ -21,63 +22,6 @@ function useReveal() {
     return () => obs.disconnect();
   }, []);
   return { ref, vis };
-}
-
-function HeroMascot() {
-  return (
-    <>
-      <style>{`
-        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
-        @keyframes blink { 0%,90%,100%{transform:scaleY(1)} 92%,98%{transform:scaleY(0.08)} }
-        @keyframes orbit { 0%{transform:rotate(0deg) translateX(70px) rotate(0deg)} 100%{transform:rotate(360deg) translateX(70px) rotate(-360deg)} }
-        @keyframes orbit2 { 0%{transform:rotate(180deg) translateX(55px) rotate(-180deg)} 100%{transform:rotate(540deg) translateX(55px) rotate(-540deg)} }
-        @keyframes pulse-ring { 0%,100%{opacity:0.4;transform:scale(1)} 50%{opacity:0;transform:scale(1.6)} }
-        @keyframes type-cursor { 0%,100%{opacity:1} 50%{opacity:0} }
-      `}</style>
-      <div style={{ position: "relative", width: 180, height: 220, margin: "0 auto" }}>
-        <div style={{ position: "absolute", inset: "10%", borderRadius: "50%", border: "2px solid rgba(107,127,94,0.3)", animation: "pulse-ring 3s ease-in-out infinite" }} />
-        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <div style={{ position: "absolute", animation: "orbit 6s linear infinite" }}>
-            <span style={{ background: "#3178C6", color: "white", fontFamily: "monospace", fontSize: "0.6rem", fontWeight: 700, padding: "3px 7px", borderRadius: 20, whiteSpace: "nowrap", boxShadow: "0 2px 8px rgba(49,120,198,0.4)" }}>TS</span>
-          </div>
-          <div style={{ position: "absolute", animation: "orbit2 5s linear infinite" }}>
-            <span style={{ background: "#61DAFB22", color: "#0A7EA4", fontFamily: "monospace", fontSize: "0.6rem", fontWeight: 700, padding: "3px 7px", borderRadius: 20, border: "1.5px solid #61DAFB", whiteSpace: "nowrap" }}>React</span>
-          </div>
-        </div>
-        <div style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)", animation: "float 4s ease-in-out infinite" }}>
-          <div style={{ width: 72, height: 72, background: "linear-gradient(135deg,#2a2a2a,#1a1a1a)", borderRadius: 18, margin: "0 auto 6px", position: "relative", boxShadow: "0 8px 24px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.1)", border: "1.5px solid rgba(107,127,94,0.4)" }}>
-            <div style={{ position: "absolute", inset: 10, background: "#0a1628", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 5 }}>
-              <div style={{ display: "flex", gap: 10 }}>
-                <div style={{ width: 10, height: 10, background: "#6B7F5E", borderRadius: "50%", animation: "blink 4s ease-in-out infinite", boxShadow: "0 0 6px #6B7F5E" }} />
-                <div style={{ width: 10, height: 10, background: "#6B7F5E", borderRadius: "50%", animation: "blink 4s ease-in-out infinite 0.1s", boxShadow: "0 0 6px #6B7F5E" }} />
-              </div>
-              <div style={{ display: "flex", gap: 2, alignItems: "center" }}>
-                <span style={{ fontFamily: "monospace", fontSize: "0.5rem", color: "#F7DF1E" }}>{"</>"}</span>
-                <div style={{ width: 2, height: 8, background: "#6B7F5E", animation: "type-cursor 1s step-end infinite" }} />
-              </div>
-            </div>
-            <div style={{ position: "absolute", top: -14, left: "50%", transform: "translateX(-50%)", width: 2, height: 14, background: "rgba(107,127,94,0.6)" }}>
-              <div style={{ position: "absolute", top: -4, left: -3, width: 8, height: 8, background: "#6B7F5E", borderRadius: "50%", boxShadow: "0 0 8px #6B7F5E" }} />
-            </div>
-          </div>
-          <div style={{ width: 60, height: 46, background: "linear-gradient(135deg,#232323,#1a1a1a)", borderRadius: 14, margin: "0 auto 4px", position: "relative", border: "1.5px solid rgba(107,127,94,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <div style={{ width: 28, height: 22, background: "#0a1628", borderRadius: 7, display: "flex", flexDirection: "column", gap: 3, padding: 4 }}>
-              {[70, 55, 85].map((w, i) => (
-                <div key={i} style={{ height: 2, width: w + "%", background: i === 0 ? "#F7DF1E" : i === 1 ? "#6B7F5E" : "#3178C6", borderRadius: 2 }} />
-              ))}
-            </div>
-            <div style={{ position: "absolute", left: -12, top: 8, width: 12, height: 6, background: "#232323", borderRadius: "4px 0 0 4px", border: "1px solid rgba(107,127,94,0.3)" }} />
-            <div style={{ position: "absolute", right: -12, top: 8, width: 12, height: 6, background: "#232323", borderRadius: "0 4px 4px 0", border: "1px solid rgba(107,127,94,0.3)" }} />
-          </div>
-          <div style={{ display: "flex", justifyContent: "center", gap: 10 }}>
-            {[0, 1].map(i => (
-              <div key={i} style={{ width: 14, height: 18, background: "#1e1e1e", borderRadius: "0 0 6px 6px", border: "1px solid rgba(107,127,94,0.25)" }} />
-            ))}
-          </div>
-        </div>
-      </div>
-    </>
-  );
 }
 
 function Reveal({ children, delay = 0, style = {} }: { children: React.ReactNode; delay?: number; style?: React.CSSProperties }) {
@@ -146,12 +90,7 @@ export default function HomePage() {
                 </div>
               </div>
             )}
-            <div style={{ background: "white", borderRadius: 24, padding: "1.5rem 2rem 1rem", boxShadow: "0 8px 32px rgba(0,0,0,0.07)", border: "1.5px solid rgba(107,127,94,0.15)", textAlign: "center" }}>
-              <HeroMascot />
-              <div style={{ fontFamily: "sans-serif", fontSize: "0.75rem", color: "#7A7A7A", marginTop: "0.75rem" }}>
-                {isEN ? "My coding buddy 🤖" : "Kod arkadaşım 🤖"}
-              </div>
-            </div>
+            <HeroMascot />
           </div>
         </div>
       </section>
